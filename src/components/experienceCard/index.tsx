@@ -8,6 +8,7 @@ interface ExperienceCardProps {
   company: string;
   location: string;
   points: string[];
+  context?: string | null;
   blockquote?: string | null;
   start: string;
   end?: string;
@@ -19,6 +20,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
   company,
   location,
   points,
+  context,
   blockquote,
   start,
   end = "Present",
@@ -56,6 +58,9 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
           <p className="text-xl text-gray-300">
             {company} – {location}
           </p>
+          {context && context.trim() !== "" && (
+            <p className="text-gray-400 italic mt-1">{context}</p>
+          )}
         </div>
         <span className="text-purple-400 font-semibold">
           {start} – {end}

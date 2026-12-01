@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jaydeep Mithani - Resume</title>
+<meta name="author" content="Jaydeep Mithani">
+<style>
+  @page { size: A4; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Calibri, Carlito, Arial, sans-serif; font-size: 10.5pt; line-height: 1.22; color: #1D232B;
+    font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+    font-kerning: none; /* Word does not kern by default, so the PDF line breaks match the DOCX */
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 0; color: #1F4E79; letter-spacing: 0.4pt; }
+  .headline { font-size: 11.5pt; font-weight: 700; margin-top: 2pt; }
+  .contact { font-size: 10pt; color: #4B5563; margin-top: 2pt; }
+  .sep { color: #9AA5B1; }
+  h2 {
+    font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1pt; color: #1F4E79;
+    border-bottom: 0.75pt solid #C9D3DF; padding-bottom: 1.5pt; margin: 9pt 0 4pt;
+  }
+  p { margin: 0; }
+  .skills p { margin-bottom: 1.5pt; }
+  .job + .job { margin-top: 6pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row .r { white-space: nowrap; }
+  .title { font-weight: 700; }
+  .org .r { color: #4B5563; }
+  .context { font-style: italic; color: #4B5563; }
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin-bottom: 1.5pt; padding-left: 1pt; }
+  li::marker { color: #1F4E79; }
+  .edu p + p { margin-top: 1.5pt; } /* years stay inline: right-aligned years here get pulled out of order by some PDF parsers */
+  .nb { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jaydeep Mithani</h1>
+  <div class="headline">Full Stack Software Engineer | React, Next.js, Node.js, TypeScript</div>
+  <div class="contact">+91 90547 22745<span class="sep"> | </span><a href="mailto:jaydeepmithani13@gmail.com">jaydeepmithani13@gmail.com</a><span class="sep"> | </span>Pune, India (open to relocation)<span class="sep"> | </span>Available from 17 Dec 2026</div>
+  <div class="contact"><a href="https://linkedin.com/in/jaydeep-mithani">linkedin.com/in/jaydeep-mithani</a><span class="sep"> | </span><a href="https://github.com/jaydeep-mithani">github.com/jaydeep-mithani</a><span class="sep"> | </span><a href="https://jaydeepmithani.vercel.app">jaydeepmithani.vercel.app</a></div>
+</header>
+<section><h2>Professional Summary</h2><p>Full Stack Software Engineer with 4+ years building React, Next.js, TypeScript and Node.js applications, including apps with 1M+ monthly active users. Recently helped modernize IDfy's identity verification (IDV) platform, migrating legacy Ruby on Rails features to React and Node.js and owning delivery from PostgreSQL to Kubernetes on GCP. Strong in performance optimization, mentoring and <span class="nb">AI-assisted</span> development (Claude Code).</p></section>
+<section class="skills"><h2>Technical Skills</h2><p><strong>Programming:</strong> JavaScript (ES6+), TypeScript, SQL, Python, HTML5, CSS3, SCSS</p><p><strong>Frontend:</strong> React.js, Next.js, Redux, Context API, Tailwind CSS, Material UI, Bootstrap, Responsive Design</p><p><strong>Backend &amp; Data:</strong> Node.js, Express.js, Ruby on Rails, REST APIs, GraphQL, PostgreSQL, MongoDB, RabbitMQ</p><p><strong>Cloud &amp; DevOps:</strong> GCP, Docker, Kubernetes, ArgoCD (CI/CD), Firebase (FCM), Vercel, Netlify</p><p><strong>Testing &amp; Tools:</strong> Jest, React Testing Library, Cypress, Git, Jira, Figma, Claude Code <span class="nb">(AI-assisted</span> development)</p><p><strong>Languages:</strong> English, Hindi, Gujarati, French, Japanese</p></section>
+<section><h2>Work Experience</h2>
+    <div class="job">
+      <div class="row title"><span>Software Engineer</span><span class="r">Sep 2025 – Dec 2026</span></div>
+      <div class="row org"><span>Techbulls Softech</span><span class="r">Pune, India</span></div>
+      <div class="context">Client: IDfy – identity verification (IDV) platform; <span class="nb">on-site,</span> Jan 2026 – Oct 2026</div>
+      <ul><li>Owned the migration of <strong>6+ complete features</strong> from legacy Ruby on Rails to a new React and Node.js architecture.</li><li>Optimized a slow PostgreSQL query, cutting page load time from <strong>~7.63 s to ~33 ms</strong> (about 230x faster).</li><li>Delivered <strong>8 <span class="nb">client-requested</span> features</strong> end to end, owning the React frontend, Node.js backend, PostgreSQL changes and deployment via ArgoCD to Kubernetes on GCP.</li><li>Investigated and resolved <strong>10+ production bugs</strong> across multiple product pods running on different infrastructure.</li><li>Used Claude Code for <span class="nb">AI-assisted</span> development to speed up legacy code analysis, migration and debugging.</li><li>Also contributed to client projects for BillDesk (payments), Route2Uni and PCMS.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row title"><span>Frontend Developer</span><span class="r">Mar 2025 – Jul 2025</span></div>
+      <div class="row org"><span>Xora</span><span class="r">USA (Remote)</span></div>
+      <div class="context"><span class="nb">Early-stage</span> B2B startup; company shut down in Jul 2025</div>
+      <ul><li>Architected and owned the complete frontend of a business management platform for SMBs and enterprises.</li><li>Built a Google <span class="nb">Docs-style</span> <span class="nb">rich-text</span> proposal editor with templates, cutting proposal creation time by <strong><span class="nb">35–50%</span></strong>.</li><li>Engineered a Kanban task board with advanced filtering and <span class="nb">recurring-task</span> options, supporting <strong>1,000+ records</strong>.</li><li>Implemented <span class="nb">real-time</span> notifications with Firebase Cloud Messaging (FCM), improving user response time by <strong>25%</strong>.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row title"><span>Senior Software Engineer, Full Stack (Contract)</span><span class="r">Feb 2024 – Jan 2025</span></div>
+      <div class="row org"><span>Health Data Max</span><span class="r">USA (Remote)</span></div>
+      
+      <ul><li>Led and mentored <strong>3 junior developers</strong> through code reviews and Agile Scrum sprints with QA and backend teams.</li><li>Optimized database queries and API performance, reducing response times from <strong>800 ms to 200 ms</strong>.</li><li>Built an interactive PDF rendering module with HTML overlays, reducing document load time by <strong>30%</strong>.</li><li>Architected a reusable data table component with virtual scrolling, filtering and lazy loading.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row title"><span>Junior Full Stack Developer</span><span class="r">Jul 2022 – Feb 2024</span></div>
+      <div class="row org"><span>Bonzark Technologies</span><span class="r">Rajkot, India</span></div>
+      
+      <ul><li>Delivered <strong>20+ responsive frontend modules</strong> for client Hairhouse Australia using React, GraphQL and Hygraph CMS.</li><li>Optimized MongoDB queries and Express.js middleware to improve API performance.</li><li>Worked directly with international client stakeholders on requirements gathering and delivery.</li></ul>
+    </div></section>
+<section class="edu"><h2>Education</h2><p><strong>Bachelor of Engineering (B.E.), Computer Engineering</strong><span class="sep"> | </span>Gujarat Technological University<span class="sep"> | </span>2020 – 2023</p><p><strong>Diploma in Computer Engineering</strong><span class="sep"> | </span>Gujarat Technological University<span class="sep"> | </span>2017 – 2020</p></section>
+
+</body>
+</html>

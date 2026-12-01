@@ -40,7 +40,8 @@ const TechCard: React.FC<TechCardProps> = ({
         duration: 1,
         opacity: 1,
         y: 0,
-        delay: (delayIndex ?? 1) * 0.1,
+        // Capped so tiles low in the (now 24-tile) grid don't sit invisible for seconds after scrolling into view
+        delay: Math.min(delayIndex ?? 1, 8) * 0.1,
         ease: "power3.out",
       }
     );

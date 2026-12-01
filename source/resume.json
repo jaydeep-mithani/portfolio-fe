@@ -1,0 +1,84 @@
+{
+  "name": "Jaydeep Mithani",
+  "headline": "Full Stack Software Engineer | React, Next.js, Node.js, TypeScript",
+  "keywords": "Full Stack Software Engineer, Frontend, React, Next.js, Node.js, TypeScript, JavaScript, PostgreSQL, Ruby on Rails, Docker, Kubernetes, GCP, MongoDB, GraphQL, REST APIs",
+  "contact": [
+    [
+      { "text": "+91 90547 22745" },
+      { "text": "jaydeepmithani13@gmail.com", "href": "mailto:jaydeepmithani13@gmail.com" },
+      { "text": "Pune, India (open to relocation)" },
+      { "text": "Available from 17 Dec 2026" }
+    ],
+    [
+      { "text": "linkedin.com/in/jaydeep-mithani", "href": "https://linkedin.com/in/jaydeep-mithani" },
+      { "text": "github.com/jaydeep-mithani", "href": "https://github.com/jaydeep-mithani" },
+      { "text": "jaydeepmithani.vercel.app", "href": "https://jaydeepmithani.vercel.app" }
+    ]
+  ],
+  "summary": "Full Stack Software Engineer with 4+ years building React, Next.js, TypeScript and Node.js applications, including apps with 1M+ monthly active users. Recently helped modernize IDfy's identity verification (IDV) platform, migrating legacy Ruby on Rails features to React and Node.js and owning delivery from PostgreSQL to Kubernetes on GCP. Strong in performance optimization, mentoring and AI-assisted development (Claude Code).",
+  "skills": [
+    ["Programming", "JavaScript (ES6+), TypeScript, SQL, Python, HTML5, CSS3, SCSS"],
+    ["Frontend", "React.js, Next.js, Redux, Context API, Tailwind CSS, Material UI, Bootstrap, Responsive Design"],
+    ["Backend & Data", "Node.js, Express.js, Ruby on Rails, REST APIs, GraphQL, PostgreSQL, MongoDB, RabbitMQ"],
+    ["Cloud & DevOps", "GCP, Docker, Kubernetes, ArgoCD (CI/CD), Firebase (FCM), Vercel, Netlify"],
+    ["Testing & Tools", "Jest, React Testing Library, Cypress, Git, Jira, Figma, Claude Code (AI-assisted development)"],
+    ["Languages", "English, Hindi, Gujarati, French, Japanese"]
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "Techbulls Softech",
+      "location": "Pune, India",
+      "dates": "Sep 2025 – Dec 2026",
+      "context": "Client: IDfy – identity verification (IDV) platform; on-site, Jan 2026 – Oct 2026",
+      "bullets": [
+        "Owned the migration of **6+ complete features** from legacy Ruby on Rails to a new React and Node.js architecture.",
+        "Optimized a slow PostgreSQL query, cutting page load time from **~7.63 s to ~33 ms** (about 230x faster).",
+        "Delivered **8 client-requested features** end to end, owning the React frontend, Node.js backend, PostgreSQL changes and deployment via ArgoCD to Kubernetes on GCP.",
+        "Investigated and resolved **10+ production bugs** across multiple product pods running on different infrastructure.",
+        "Used Claude Code for AI-assisted development to speed up legacy code analysis, migration and debugging.",
+        "Also contributed to client projects for BillDesk (payments), Route2Uni and PCMS."
+      ]
+    },
+    {
+      "title": "Frontend Developer",
+      "company": "Xora",
+      "location": "USA (Remote)",
+      "dates": "Mar 2025 – Jul 2025",
+      "context": "Early-stage B2B startup; company shut down in Jul 2025",
+      "bullets": [
+        "Architected and owned the complete frontend of a business management platform for SMBs and enterprises.",
+        "Built a Google Docs-style rich-text proposal editor with templates, cutting proposal creation time by **35–50%**.",
+        "Engineered a Kanban task board with advanced filtering and recurring-task options, supporting **1,000+ records**.",
+        "Implemented real-time notifications with Firebase Cloud Messaging (FCM), improving user response time by **25%**."
+      ]
+    },
+    {
+      "title": "Senior Software Engineer, Full Stack (Contract)",
+      "company": "Health Data Max",
+      "location": "USA (Remote)",
+      "dates": "Feb 2024 – Jan 2025",
+      "bullets": [
+        "Led and mentored **3 junior developers** through code reviews and Agile Scrum sprints with QA and backend teams.",
+        "Optimized database queries and API performance, reducing response times from **800 ms to 200 ms**.",
+        "Built an interactive PDF rendering module with HTML overlays, reducing document load time by **30%**.",
+        "Architected a reusable data table component with virtual scrolling, filtering and lazy loading."
+      ]
+    },
+    {
+      "title": "Junior Full Stack Developer",
+      "company": "Bonzark Technologies",
+      "location": "Rajkot, India",
+      "dates": "Jul 2022 – Feb 2024",
+      "bullets": [
+        "Delivered **20+ responsive frontend modules** for client Hairhouse Australia using React, GraphQL and Hygraph CMS.",
+        "Optimized MongoDB queries and Express.js middleware to improve API performance.",
+        "Worked directly with international client stakeholders on requirements gathering and delivery."
+      ]
+    }
+  ],
+  "education": [
+    { "degree": "Bachelor of Engineering (B.E.), Computer Engineering", "school": "Gujarat Technological University", "dates": "2020 – 2023" },
+    { "degree": "Diploma in Computer Engineering", "school": "Gujarat Technological University", "dates": "2017 – 2020" }
+  ]
+}
