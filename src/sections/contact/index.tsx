@@ -264,7 +264,7 @@ const Contact = () => {
                   />
                 </a>
                 <a
-                  href="https://api.whatsapp.com/send?phone=9054722745"
+                  href="https://api.whatsapp.com/send?phone=919054722745"
                   className="p-3 rounded-full glass-effect border border-white/20 flex items-center justify-center text-gray-400 hover:text-purple-400 hover:!border-purple-400/50 transition-all duration-300 hover:scale-110"
                 >
                   <FontAwesomeIcon

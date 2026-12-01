@@ -18,6 +18,7 @@ const Experience = () => {
               company={exp.company}
               location={exp.location}
               points={exp.points}
+              context={exp.context}
               role={exp.role}
               start={exp.start}
               blockquote={exp.blockquote}

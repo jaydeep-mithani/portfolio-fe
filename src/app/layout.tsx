@@ -24,8 +24,9 @@ const shareTechMono = Share_Tech_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jaydeep Mithani",
-  description: "Portfolio of Jaydeep Mithani as a Frontend Developer",
+  title: "Jaydeep Mithani | Full Stack Software Engineer",
+  description:
+    "Portfolio of Jaydeep Mithani, a Full Stack Software Engineer building fast, scalable web applications with React, Next.js, TypeScript, Node.js and PostgreSQL.",
 };
 
 export default function RootLayout({
