@@ -6,25 +6,27 @@ import Cover from "./Cover";
 import EmploymentRecords from "./EmploymentRecords";
 import ExhibitBoard from "./ExhibitBoard";
 import Hud from "./Hud";
+import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
 import { CaseProvider, useCase } from "./progress";
-import type { CaseJob } from "./types";
+import type { CaseIdentity, CaseJob } from "./types";
 
 type CaseFileProps = {
+  identity: CaseIdentity;
   jobs: CaseJob[];
-  location: string;
   year: number;
 };
 
 // "Verify Me": the portfolio as an identity-verification case the visitor has to close.
-export default function CaseFile({ jobs, location, year }: CaseFileProps) {
+export default function CaseFile({ identity, jobs, year }: CaseFileProps) {
   return (
     <CaseProvider>
       <InkFilter />
       <Hud />
       <main>
-        <Cover location={location} />
+        <Cover location={identity.location} />
         <ExhibitBoard />
+        <IdentityExhibit identity={identity} />
         <EmploymentRecords jobs={jobs} />
       </main>
       <CaseFooter year={year} />

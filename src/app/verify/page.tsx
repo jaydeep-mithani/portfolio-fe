@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import CaseFile from "@/case/CaseFile";
-import type { CaseJob } from "@/case/types";
-import { basicDetails, experienceInfo } from "@/constants/data";
+import type { CaseIdentity, CaseJob } from "@/case/types";
+import { basicDetails, educationInfo, experienceInfo, LanguagesData, profileLinks } from "@/constants/data";
 
 // Only plain data crosses to the client; the icon-heavy data module stays on the server.
 const jobs: CaseJob[] = experienceInfo.map(({ id, role, company, location, context, points, start, end }) => ({
@@ -14,6 +16,29 @@ const jobs: CaseJob[] = experienceInfo.map(({ id, role, company, location, conte
   end,
 }));
 
+// Drop a photo at public/case/subject.jpg (or .jpeg, .png, .webp) and the ID card shows it, halftoned.
+const PHOTO_FILES = ["subject.jpg", "subject.jpeg", "subject.png", "subject.webp"];
+const photoFile = PHOTO_FILES.find((file) => existsSync(join(process.cwd(), "public", "case", file)));
+
+const identity: CaseIdentity = {
+  firstName: basicDetails.firstName,
+  lastName: basicDetails.lastName,
+  role: basicDetails.role,
+  location: basicDetails.location,
+  // experienceInfo is newest first, so the last job is where it all started.
+  since: experienceInfo[experienceInfo.length - 1].start,
+  languages: LanguagesData.map((language) => language.name),
+  statement: basicDetails.professionalJourney,
+  education: educationInfo.map(({ id, degree, school, start, end }) => ({
+    id,
+    degree,
+    school,
+    years: `${start} – ${end}`,
+  })),
+  links: profileLinks.map(({ id, label, handle, url }) => ({ id, label, handle, url })),
+  photo: photoFile ? `/case/${photoFile}` : null,
+};
+
 export default function VerifyPage() {
-  return <CaseFile jobs={jobs} location={basicDetails.location} year={new Date().getFullYear()} />;
+  return <CaseFile identity={identity} jobs={jobs} year={new Date().getFullYear()} />;
 }

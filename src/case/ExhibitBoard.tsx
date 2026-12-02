@@ -5,6 +5,12 @@ import { Stamp } from "./ui";
 
 const TILT = [-2, 1.5, -1, 2, -1.5, 1, -2.5];
 
+const OPEN = EXHIBITS.filter((exhibit) => exhibit.target).map((exhibit) => exhibit.id);
+const OPEN_NOTE =
+  OPEN.length === 1
+    ? `Exhibit ${OPEN[0]} is open now.`
+    : `Exhibits ${OPEN.slice(0, -1).join(", ")} and ${OPEN[OPEN.length - 1]} are open now.`;
+
 export default function ExhibitBoard() {
   const { exhibits } = useCase();
 
@@ -17,7 +23,7 @@ export default function ExhibitBoard() {
             Seven exhibits. One verdict.
           </h2>
         </div>
-        <p className="note f-marker max-w-xs">Verify all seven to close the case. Exhibit B is open now.</p>
+        <p className="note f-marker max-w-xs">Verify all seven to close the case. {OPEN_NOTE}</p>
       </div>
 
       <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

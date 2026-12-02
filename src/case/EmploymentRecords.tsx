@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ClosedBanner from "./ClosedBanner";
 import { prefersReducedMotion } from "./motion";
 import { useCase, type Achievement } from "./progress";
 import type { CaseJob } from "./types";
@@ -74,16 +75,7 @@ export default function EmploymentRecords({ jobs }: { jobs: CaseJob[] }) {
         ))}
       </div>
 
-      {done === total ? (
-        <div className="closed-banner paper mt-20 text-center">
-          <Stamp label="Exhibit B verified" tone="green" animate={celebrate} className="text-lg sm:text-3xl" />
-          <p className="mt-10 text-lg font-bold">Background check complete.</p>
-          <p className="mt-1">1 of 7 exhibits verified. The other six stay sealed while the investigation continues.</p>
-          <a href="#case-board" className="btn-comic btn-small mt-6">
-            Back to the evidence
-          </a>
-        </div>
-      ) : null}
+      {done === total ? <ClosedBanner exhibit="B" headline="Background check complete." animate={celebrate} /> : null}
     </section>
   );
 }

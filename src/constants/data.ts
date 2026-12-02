@@ -547,6 +547,9 @@ export const LanguagesData = [
 ];
 
 export const basicDetails = {
+  firstName: "Jaydeep",
+  lastName: "Mithani",
+  role: "Full Stack Software Engineer",
   about:
     "Full Stack Software Engineer with 4+ years of experience building scalable, performant web applications with React, Next.js, TypeScript and Node.js",
   professionalJourney:
@@ -555,3 +558,41 @@ export const basicDetails = {
   phone: "+91 90547 22745",
   location: "Pune, India",
 };
+
+export const educationInfo = [
+  {
+    id: "be",
+    degree: "Bachelor of Engineering (B.E.), Computer Engineering",
+    school: "Gujarat Technological University",
+    start: "2020",
+    end: "2023",
+  },
+  {
+    id: "diploma",
+    degree: "Diploma in Computer Engineering",
+    school: "Gujarat Technological University",
+    start: "2017",
+    end: "2020",
+  },
+];
+
+export const profileLinks = [
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "jaydeep-mithani",
+    url: "https://github.com/jaydeep-mithani",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "jaydeep-mithani",
+    url: "https://linkedin.com/in/jaydeep-mithani",
+  },
+  {
+    id: "portfolio",
+    label: "Portfolio",
+    handle: "jaydeepmithani.vercel.app",
+    url: "https://jaydeepmithani.vercel.app",
+  },
+];

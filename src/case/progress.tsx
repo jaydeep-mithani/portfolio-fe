@@ -12,7 +12,7 @@ import {
 } from "react";
 
 export const EXHIBITS = [
-  { id: "A", title: "Identity", subtitle: "Who is this person, really?", target: null },
+  { id: "A", title: "Identity", subtitle: "Who is this person, really?", target: "#exhibit-a" },
   { id: "B", title: "Employment records", subtitle: "Four employers, cross-checked", target: "#exhibit-b" },
   { id: "C", title: "Physical evidence", subtitle: "Projects you can inspect", target: null },
   { id: "D", title: "Forensics", subtitle: "What the code says", target: null },

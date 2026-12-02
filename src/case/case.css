@@ -231,6 +231,10 @@
   color: var(--green);
 }
 
+.case-root .stamp-blue {
+  color: #1f4e9c;
+}
+
 .case-root .cover-stamp {
   position: absolute;
   top: 38%;
@@ -456,6 +460,405 @@
   border: 2px solid rgba(26, 23, 20, 0.85);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
   transform: rotate(-0.4deg);
+}
+
+/* ---------- Exhibit A: identity ---------- */
+
+.case-root .idv-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.case-root .id-card-wrap {
+  perspective: 1000px;
+}
+
+@media (min-width: 1024px) {
+  .case-root .idv-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  .case-root .id-card-wrap {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+/* A fictional ID card: guilloche security pattern, hologram, machine-readable zone. */
+.case-root .id-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --holo: 0deg;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(26, 23, 20, 0.8);
+  border-radius: 14px;
+  color: var(--ink);
+  background:
+    repeating-radial-gradient(circle at 88% 28%, rgba(29, 53, 87, 0.07) 0 1.5px, transparent 1.5px 8px),
+    repeating-radial-gradient(circle at 8% 92%, rgba(200, 16, 46, 0.05) 0 1px, transparent 1px 6px),
+    linear-gradient(135deg, #f7f2e6 0%, #e6edf1 55%, #f3ead7 100%);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.15s ease-out;
+}
+
+.case-root .id-band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.55rem 1rem;
+  background: linear-gradient(90deg, #1d3557, #2b4a73);
+  color: var(--paper);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.case-root .id-no {
+  letter-spacing: 0.12em;
+}
+
+.case-root .id-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1rem 0.5rem;
+}
+
+.case-root .id-photo {
+  position: relative;
+  width: 6.2rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #cfc6b2;
+}
+
+.case-root .id-photo-img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.35) brightness(1.05);
+}
+
+/* Dots over the photo give it a printed, comic-book halftone look. */
+.case-root .id-halftone {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(207, 198, 178, 0.6) 0.9px, transparent 1.2px) 0 0 / 4px 4px;
+  pointer-events: none;
+}
+
+.case-root .id-silhouette::before,
+.case-root .id-silhouette::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: var(--ink);
+}
+
+.case-root .id-silhouette::before {
+  top: 16%;
+  width: 44%;
+  aspect-ratio: 1;
+  margin-left: -22%;
+  border-radius: 50%;
+}
+
+.case-root .id-silhouette::after {
+  bottom: -16%;
+  width: 88%;
+  height: 50%;
+  margin-left: -44%;
+  border-radius: 50% 50% 0 0;
+}
+
+.case-root .id-withheld {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  padding: 0.15rem 0.35rem;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  transform: translateX(-50%) rotate(-12deg);
+}
+
+.case-root .id-fields {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.case-root .id-field dt {
+  font-family: var(--font-stamp), Impact, sans-serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.case-root .id-field dd {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.case-root .id-sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.2rem 1rem 0.7rem;
+}
+
+.case-root .id-signature {
+  color: #1d3557;
+  font-size: 1.3rem;
+  transform: rotate(-3deg);
+}
+
+.case-root .id-sign-label {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.case-root .id-holo {
+  position: absolute;
+  top: 3rem;
+  right: 1rem;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: conic-gradient(from var(--holo), #ff9ad5, #9ad8ff, #b5ffb0, #fff59a, #ff9ad5);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.case-root .mrz {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.55rem 1rem 0.65rem;
+  border-top: 1px dashed rgba(26, 23, 20, 0.35);
+  background: rgba(26, 23, 20, 0.05);
+  color: var(--ink);
+  font-size: clamp(0.6rem, 2.3vw, 0.8rem);
+  letter-spacing: 0.1em;
+  line-height: 1.55;
+  text-align: left;
+  white-space: pre;
+  transition: background-color 0.2s ease;
+}
+
+.case-root .mrz:hover {
+  background: rgba(255, 222, 77, 0.4);
+}
+
+.case-root .id-stamp-authentic {
+  position: absolute;
+  top: 7.6rem;
+  left: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.case-root .id-stamp-verified {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 4.6rem;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+}
+
+.case-root .mrz-hint {
+  margin-top: 0.9rem;
+  color: var(--marker);
+  font-size: 0.95rem;
+  transform: rotate(-1deg);
+}
+
+.case-root .mrz-decode {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  font-size: 0.85rem;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+  animation: case-unseal 0.4s ease-out both;
+}
+
+.case-root .mrz-decode > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.case-root .mrz-decode dt {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+/* The verification console: a green-screen terminal sitting on the desk. */
+.case-root .idv-console {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #000;
+  background: #0b110d;
+  color: #bdf5cc;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.case-root .idv-console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.2) 2px 3px);
+  pointer-events: none;
+}
+
+.case-root .idv-head {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(189, 245, 204, 0.18);
+}
+
+.case-root .idv-live {
+  color: #ff5a5a;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: case-blink 1.4s steps(2) infinite;
+}
+
+.case-root .idv-meter {
+  height: 8px;
+  border: 1px solid rgba(189, 245, 204, 0.3);
+  background: rgba(189, 245, 204, 0.12);
+}
+
+.case-root .idv-meter-fill {
+  height: 100%;
+  background: #5dff9a;
+  box-shadow: 0 0 10px rgba(93, 255, 154, 0.7);
+  transition: width 0.6s ease;
+}
+
+.case-root .idv-step {
+  padding: 1rem;
+  border-top: 1px solid rgba(189, 245, 204, 0.14);
+}
+
+.case-root .idv-step-title {
+  font-weight: 700;
+}
+
+.case-root .idv-pill {
+  flex: none;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid currentColor;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.case-root .idv-pending .idv-pill {
+  color: rgba(189, 245, 204, 0.45);
+}
+
+.case-root .idv-running .idv-pill {
+  color: var(--marker);
+}
+
+.case-root .idv-passed .idv-pill {
+  color: #5dff9a;
+}
+
+.case-root .idv-log {
+  color: rgba(189, 245, 204, 0.85);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.case-root .idv-cursor {
+  animation: case-blink 1s steps(2) infinite;
+}
+
+/* Results sit above the scanlines so they stay crisp. */
+.case-root .idv-result {
+  position: relative;
+  z-index: 1;
+  line-height: 1.5;
+}
+
+.case-root .idv-result.paper {
+  padding: 0.9rem 1rem;
+  font-size: 0.92rem;
+}
+
+.case-root .idv-result-new {
+  animation: case-unseal 0.5s ease-out both;
+}
+
+.case-root .idv-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-root .idv-link:hover {
+  color: var(--red);
+}
+
+/* Comic speech bubble with a tail. */
+.case-root .bubble {
+  position: relative;
+  padding: 1rem 1.2rem;
+  border: 3px solid #000;
+  border-radius: 1.4rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.case-root .bubble::before,
+.case-root .bubble::after {
+  content: "";
+  position: absolute;
+  border-style: solid;
+}
+
+.case-root .bubble::before {
+  bottom: -22px;
+  left: 2.2rem;
+  border-width: 22px 16px 0 0;
+  border-color: #000 transparent transparent transparent;
+}
+
+.case-root .bubble::after {
+  bottom: -14px;
+  left: calc(2.2rem + 4px);
+  border-width: 15px 10px 0 0;
+  border-color: #fff transparent transparent transparent;
+}
+
+@keyframes case-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes case-unseal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- HUD ---------- */

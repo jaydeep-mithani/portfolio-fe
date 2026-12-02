@@ -9,3 +9,17 @@ export type CaseJob = {
   start: string;
   end: string;
 };
+
+// Everything Exhibit A (identity) shows, gathered on the server from src/constants/data.ts.
+export type CaseIdentity = {
+  firstName: string;
+  lastName: string;
+  role: string;
+  location: string;
+  since: string;
+  languages: string[];
+  statement: string;
+  education: { id: string; degree: string; school: string; years: string }[];
+  links: { id: string; label: string; handle: string; url: string }[];
+  photo: string | null;
+};
