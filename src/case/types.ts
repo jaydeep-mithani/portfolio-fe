@@ -6,6 +6,7 @@ export type CaseJob = {
   location: string;
   context: string | null;
   points: string[];
+  quote: string | null;
   start: string;
   end: string;
 };

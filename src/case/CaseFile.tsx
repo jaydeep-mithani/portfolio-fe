@@ -13,9 +13,10 @@ import { CLASSIC_HREF } from "./links";
 import { CaseProvider, useCase } from "./progress";
 import type { CaseIdentity, CaseJob, CaseProject } from "./types";
 
-// Its tech-stack icons are the heaviest part of the page, so they load in their own chunk
-// instead of delaying the cover. The section is still rendered in the page's HTML.
+// Their icons are the heaviest part of the page, so these exhibits load in their own chunks
+// instead of delaying the cover. The sections are still rendered in the page's HTML.
 const ForensicsExhibit = dynamic(() => import("./ForensicsExhibit"));
+const WitnessExhibit = dynamic(() => import("./WitnessExhibit"));
 
 type CaseFileProps = {
   identity: CaseIdentity;
@@ -37,6 +38,7 @@ export default function CaseFile({ identity, jobs, projects, year }: CaseFilePro
         <EmploymentRecords jobs={jobs} />
         <EvidenceExhibit projects={projects} />
         <ForensicsExhibit jobs={jobs} projects={projects} />
+        <WitnessExhibit jobs={jobs} />
       </main>
       <CaseFooter year={year} />
       <AchievementToast />

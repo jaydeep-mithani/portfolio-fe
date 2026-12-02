@@ -24,16 +24,19 @@ const projects: CaseProject[] = projectsData.map(({ id, title, description, skil
 }));
 
 // Only plain data crosses to the client; the icon-heavy data module stays on the server.
-const jobs: CaseJob[] = experienceInfo.map(({ id, role, company, location, context, points, start, end }) => ({
-  id,
-  role,
-  company,
-  location,
-  context,
-  points,
-  start,
-  end,
-}));
+const jobs: CaseJob[] = experienceInfo.map(
+  ({ id, role, company, location, context, points, blockquote, start, end }) => ({
+    id,
+    role,
+    company,
+    location,
+    context,
+    points,
+    quote: blockquote ?? null,
+    start,
+    end,
+  })
+);
 
 // Drop a photo at public/case/subject.jpg (or .jpeg, .png, .webp) and the ID card shows it, halftoned.
 const PHOTO_FILES = ["subject.jpg", "subject.jpeg", "subject.png", "subject.webp"];
