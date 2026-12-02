@@ -31,6 +31,15 @@ export type CaseLanguage = {
   description: string;
 };
 
+// How to reach the subject, for Exhibit G.
+export type CaseContact = {
+  email: string;
+  phone: string;
+  /** WhatsApp chat link built from the phone number. */
+  whatsapp: string;
+  links: { id: string; label: string; handle: string; url: string }[];
+};
+
 // Everything Exhibit A (identity) shows, gathered on the server from src/constants/data.ts.
 export type CaseIdentity = {
   firstName: string;

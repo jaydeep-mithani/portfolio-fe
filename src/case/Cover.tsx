@@ -5,12 +5,16 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { CLASSIC_HREF } from "./links";
 import { prefersReducedMotion } from "./motion";
+import { useCase } from "./progress";
 import { Field } from "./ui";
 
 const BRIEFING =
   "A candidate claims 4+ years building fast, scalable web apps with React, Next.js, Node.js and TypeScript, including one page made 230x faster. Your assignment: verify every claim before anyone makes an offer.";
 
 export default function Cover({ location }: { location: string }) {
+  // Once the visitor stamps the verdict in Exhibit G, the cover stamp changes to match.
+  const { exhibits } = useCase();
+  const verified = exhibits.includes("G");
   const root = useRef<HTMLElement>(null);
   const briefing = useRef<HTMLParagraphElement>(null);
 
@@ -118,13 +122,17 @@ export default function Cover({ location }: { location: string }) {
             <p ref={briefing} className="briefing mt-6" data-typed>
               {BRIEFING}
             </p>
-            <span className="stamp stamp-red cover-stamp" data-reveal="stamp" aria-hidden="true">
-              Unverified
+            <span
+              className={`stamp ${verified ? "stamp-green" : "stamp-red"} cover-stamp`}
+              data-reveal="stamp"
+              aria-hidden="true"
+            >
+              {verified ? "Verified" : "Unverified"}
             </span>
             <span className="sfx cover-sfx" aria-hidden="true">
               Ka-chunk!
             </span>
-            <p className="sr-only">Status: unverified.</p>
+            <p className="sr-only">Status: {verified ? "verified" : "unverified"}.</p>
           </div>
         </div>
 

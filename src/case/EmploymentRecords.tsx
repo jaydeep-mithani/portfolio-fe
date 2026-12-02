@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BACKGROUND_CHECK, FIRST_STAMP } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
 import { prefersReducedMotion } from "./motion";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import type { CaseJob } from "./types";
 import { Field, Highlight, Stamp } from "./ui";
 
@@ -13,18 +14,6 @@ const NOTES: Record<string, string> = {
   xora: "The startup shut down, not the candidate. Founder's statement: Exhibit E.",
   hdm: "Led 3 junior devs on a US contract. Leadership: noted.",
   bonzark: "First job, and already 1M+ monthly users.",
-};
-
-const FIRST_STAMP: Achievement = {
-  id: "first-stamp",
-  title: "Rubber Stamp Rookie",
-  description: "You verified your first record.",
-};
-
-const BACKGROUND_CHECK: Achievement = {
-  id: "background-check",
-  title: "Background Check",
-  description: "All four employment records verified. Exhibit B is closed.",
 };
 
 export default function EmploymentRecords({ jobs }: { jobs: CaseJob[] }) {

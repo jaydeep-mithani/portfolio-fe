@@ -18,7 +18,7 @@ export const EXHIBITS = [
   { id: "D", title: "Forensics", subtitle: "What the code says", target: "#exhibit-d" },
   { id: "E", title: "Witness statements", subtitle: "What others say", target: "#exhibit-e" },
   { id: "F", title: "Language test", subtitle: "Five languages, one interview", target: "#exhibit-f" },
-  { id: "G", title: "Final interview", subtitle: "Contact the subject", target: null },
+  { id: "G", title: "Final interview", subtitle: "Contact the subject", target: "#exhibit-g" },
 ] as const;
 
 export type ExhibitId = (typeof EXHIBITS)[number]["id"];

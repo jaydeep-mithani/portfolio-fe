@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { CHAIN_OF_CUSTODY, FIELD_WORK } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import type { CaseProject } from "./types";
 import { Stamp } from "./ui";
 
@@ -16,18 +17,6 @@ const NOTES: Record<string, string> = {
   feportfolio: "Wait. Is this the classic version of the site you're on right now?",
   comiccorner: "A comic book app, in a case file drawn like a comic. Coincidence?",
   petpod: "Team project, still in early development, so the trail is code only.",
-};
-
-const CHAIN_OF_CUSTODY: Achievement = {
-  id: "chain-of-custody",
-  title: "Chain of Custody",
-  description: "Every item inspected. Exhibit C is closed.",
-};
-
-const FIELD_WORK: Achievement = {
-  id: "field-work",
-  title: "Field Work",
-  description: "You left the case file to check the evidence yourself.",
 };
 
 const recordId = (project: CaseProject) => `C:${project.id}`;

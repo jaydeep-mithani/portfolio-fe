@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import CaseFile from "@/case/CaseFile";
-import type { CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "@/case/types";
+import type { CaseContact, CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "@/case/types";
 import {
   basicDetails,
   educationInfo,
@@ -46,6 +46,16 @@ const languages: CaseLanguage[] = LanguagesData.map(({ id, name, skillLevel, pro
   description,
 }));
 
+const contact: CaseContact = {
+  email: basicDetails.email,
+  phone: basicDetails.phone,
+  whatsapp: `https://wa.me/${basicDetails.phone.replace(/\D/g, "")}`,
+  // The portfolio link points back at this site, so the contact desk leaves it out.
+  links: profileLinks
+    .filter((link) => link.id !== "portfolio")
+    .map(({ id, label, handle, url }) => ({ id, label, handle, url })),
+};
+
 // Drop a photo at public/case/subject.jpg (or .jpeg, .png, .webp) and the ID card shows it, halftoned.
 const PHOTO_FILES = ["subject.jpg", "subject.jpeg", "subject.png", "subject.webp"];
 const photoFile = PHOTO_FILES.find((file) => existsSync(join(process.cwd(), "public", "case", file)));
@@ -76,6 +86,7 @@ export default function VerifyPage() {
       jobs={jobs}
       projects={projects}
       languages={languages}
+      contact={contact}
       year={new Date().getFullYear()}
     />
   );

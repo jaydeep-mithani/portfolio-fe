@@ -12,9 +12,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CREDIBLE_WITNESSES, LEADING_QUESTION } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
 import { prefersReducedMotion } from "./motion";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import type { CaseJob } from "./types";
 import { EXPERT_WITNESSES, type WitnessIcon } from "./witnesses";
 
@@ -36,18 +37,6 @@ type Witness = {
   attribution: string | null;
   followUp: { question: string; answer: string } | null;
   corroboration: { label: string; href: string } | null;
-};
-
-const CREDIBLE_WITNESSES: Achievement = {
-  id: "credible-witnesses",
-  title: "Credible Witnesses",
-  description: "Every witness interviewed. Exhibit E is closed.",
-};
-
-const LEADING_QUESTION: Achievement = {
-  id: "leading-question",
-  title: "Leading Question",
-  description: "You asked a follow-up. The witness did not appreciate it.",
 };
 
 // '"The quote." — Who said it' -> { statement, attribution }

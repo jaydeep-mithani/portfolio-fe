@@ -3,9 +3,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { techStack } from "@/constants/data";
+import { LAB_RESULTS, PRIME_SUSPECT } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
 import { prefersReducedMotion } from "./motion";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import type { CaseJob, CaseProject } from "./types";
 import { Stamp } from "./ui";
 
@@ -35,12 +36,6 @@ const ALIASES: Record<string, string[]> = {
 };
 
 const HOLD_MS = 1400;
-
-const LAB_RESULTS: Achievement = {
-  id: "lab-results",
-  title: "Lab Results Are In",
-  description: "Prints lifted and every tray analyzed. Exhibit D is closed.",
-};
 
 const namesFor = (tech: Tech) => [tech.title, ...(ALIASES[tech.id] ?? [])];
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -129,11 +124,7 @@ export default function ForensicsExhibit({ jobs, projects }: { jobs: CaseJob[]; 
   const select = (tech: Tech) => {
     setSelected((current) => (current === tech.id ? null : tech.id));
     if (tech.id === prime.id) {
-      unlock({
-        id: "prime-suspect",
-        title: "Prime Suspect",
-        description: `${prime.title} turns up in more places than any other trace.`,
-      });
+      unlock({ ...PRIME_SUSPECT, description: `${prime.title} turns up in more places than any other trace.` });
     }
   };
 

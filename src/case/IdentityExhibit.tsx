@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { FINE_PRINT, KNOW_YOUR_CANDIDATE } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
 import IdCard from "./IdCard";
 import { prefersReducedMotion } from "./motion";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import type { CaseIdentity } from "./types";
 import { Stamp } from "./ui";
 
@@ -14,18 +15,6 @@ type Check = {
   logs: string[];
   paper: boolean;
   result: ReactNode;
-};
-
-const KNOW_YOUR_CANDIDATE: Achievement = {
-  id: "know-your-candidate",
-  title: "Know Your Candidate",
-  description: "All four identity checks passed. Exhibit A is closed.",
-};
-
-const FINE_PRINT: Achievement = {
-  id: "fine-print",
-  title: "Fine Print",
-  description: "You decoded the machine-readable zone. Almost nobody does.",
 };
 
 const LINE_DELAY = 520;

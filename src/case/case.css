@@ -2038,6 +2038,385 @@
   max-width: 19rem;
 }
 
+/* ---------- Exhibit G: final interview ---------- */
+
+/* Phones read it in order: verdict, contact, commendations. On desktop the contact desk gets the
+   right-hand column to itself. */
+.case-root .final-grid {
+  display: grid;
+  grid-template-areas:
+    "verdict"
+    "contact"
+    "medals";
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .case-root .final-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "verdict contact"
+      "medals contact";
+    align-items: start;
+  }
+}
+
+.case-root .final-verdict {
+  grid-area: verdict;
+}
+
+.case-root .final-contact {
+  display: grid;
+  grid-area: contact;
+  gap: 2.5rem;
+}
+
+.case-root .final-medals {
+  grid-area: medals;
+}
+
+.case-root .verdict,
+.case-root .contact-card,
+.case-root .request {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.8rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.case-root .verdict {
+  transform: rotate(-0.5deg);
+}
+
+.case-root .contact-card {
+  transform: rotate(0.4deg);
+}
+
+.case-root .request {
+  transform: rotate(-0.3deg);
+}
+
+.case-root .verdict-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.case-root .verdict-list li {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  line-height: 1.4;
+}
+
+.case-root .verdict-check {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.case-root .verdict-list li.is-done .verdict-check {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.case-root .verdict-open {
+  color: var(--red);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Room for the stamp to come down without covering the report. */
+.case-root .verdict-seal {
+  position: relative;
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px dashed rgba(26, 23, 20, 0.3);
+  text-align: center;
+}
+
+.case-root .verdict-stamp {
+  font-size: clamp(1.3rem, 5vw, 2rem);
+}
+
+.case-root .verdict-sfx {
+  top: -0.4rem;
+  right: 0;
+  animation: case-sfx 0.75s ease-out forwards;
+}
+
+.case-root .channels {
+  display: grid;
+}
+
+/* Label and buttons share the top line, so the value (a long email address) gets a full line. */
+.case-root .channel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label actions"
+    "value value";
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(26, 23, 20, 0.15);
+}
+
+.case-root .channel:last-child {
+  border-bottom: 0;
+}
+
+.case-root .channel-label {
+  grid-area: label;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+}
+
+.case-root .channel-value {
+  grid-area: value;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Shrinks a little on the narrowest phones so the address stays on one line. */
+.case-root .channel-email {
+  font-size: min(1rem, 3.9vw);
+}
+
+.case-root .channel-actions {
+  display: flex;
+  grid-area: actions;
+  gap: 0.45rem;
+}
+
+.case-root .channel-btn {
+  padding: 0.3rem 0.65rem 0.25rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.1s ease;
+}
+
+.case-root .channel-btn:hover {
+  background: var(--marker);
+}
+
+.case-root .channel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.case-root .request-grid {
+  display: grid;
+  gap: 1.2rem 1.4rem;
+}
+
+@media (min-width: 640px) {
+  .case-root .request-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .case-root .request-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-root .request-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.case-root .request-field > span,
+.case-root .request-field legend {
+  margin-bottom: 0.1rem;
+  font-family: var(--font-stamp), Impact, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.case-root .request-field em {
+  font-style: normal;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.case-root .request-field input,
+.case-root .request-field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid rgba(26, 23, 20, 0.55);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.case-root .request-field input {
+  padding: 0.35rem 0.1rem;
+}
+
+/* Ruled lines, like the comments box on a paper form. */
+.case-root .request-field textarea {
+  padding: 0.45rem 0.6rem;
+  border: 2px solid rgba(26, 23, 20, 0.55);
+  background: repeating-linear-gradient(transparent 0 1.55rem, rgba(26, 23, 20, 0.12) 1.55rem calc(1.55rem + 1px));
+  line-height: 1.55rem;
+  resize: vertical;
+}
+
+.case-root .request-field input:focus-visible,
+.case-root .request-field textarea:focus-visible {
+  border-color: var(--red);
+  outline: none;
+  background-color: rgba(255, 222, 77, 0.18);
+}
+
+.case-root .request-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+
+.case-root .request-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.case-root .request-topic input {
+  width: 1rem;
+  height: 1rem;
+  border: 0;
+  accent-color: var(--red);
+}
+
+.case-root .request-topic input:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 2px;
+}
+
+/* A field only bots fill in. */
+.case-root .request-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.case-root .request-error {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--red);
+  background: rgba(200, 16, 46, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.case-root .request-done {
+  padding: 2.2rem 0 0.6rem;
+  text-align: center;
+}
+
+.case-root .request-stamp {
+  font-size: 1.6rem;
+}
+
+/* The commendations board: every achievement, earned medals in gold. */
+.case-root .commendations {
+  padding: 1.4rem;
+  border: 3px solid #000;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 222, 77, 0.08), transparent 70%),
+    #171310;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.case-root .medals {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.case-root .medal {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(243, 234, 215, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.case-root .medal.is-earned {
+  border-color: rgba(255, 222, 77, 0.35);
+}
+
+.case-root .medal-badge {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px dashed rgba(243, 234, 215, 0.35);
+  border-radius: 50%;
+  color: rgba(243, 234, 215, 0.55);
+  font-size: 1rem;
+}
+
+.case-root .medal.is-earned .medal-badge {
+  border: 2px solid #000;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--marker) 45%, #c9a227);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(255, 222, 77, 0.25);
+}
+
+.case-root .medal-title {
+  display: block;
+  font-weight: 700;
+}
+
+.case-root .medal:not(.is-earned) .medal-title {
+  opacity: 0.7;
+}
+
+.case-root .medal.is-secret .medal-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.case-root .medal-desc {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
 /* ---------- HUD ---------- */
 
 .case-root .hud {

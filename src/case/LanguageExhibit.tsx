@@ -2,9 +2,10 @@
 
 import gsap from "gsap";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { FINE_TUNING, POLYGLOT } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
 import { prefersReducedMotion } from "./motion";
-import { useCase, type Achievement } from "./progress";
+import { useCase } from "./progress";
 import { TRANSMISSIONS, type Transmission } from "./transmissions";
 import type { CaseLanguage } from "./types";
 import { Stamp } from "./ui";
@@ -35,18 +36,6 @@ type Station = Transmission & {
   code: string;
   /** 1-based, left to right on the dial. */
   preset: number;
-};
-
-const POLYGLOT: Achievement = {
-  id: "polyglot",
-  title: "Polyglot",
-  description: "Every station found. Exhibit F is closed.",
-};
-
-const FINE_TUNING: Achievement = {
-  id: "fine-tuning",
-  title: "Fine Tuning",
-  description: "You tuned in a station by hand. Who needs a Seek button?",
 };
 
 const say = (n: number) => NUMBERS[n] ?? String(n);

@@ -8,6 +8,7 @@ import { EXHIBITS, useCase } from "./progress";
 export default function Hud() {
   const { exhibits } = useCase();
   const count = EXHIBITS.filter((exhibit) => exhibits.includes(exhibit.id)).length;
+  const closed = count === EXHIBITS.length;
 
   return (
     <header className="hud sticky top-0 z-50">
@@ -28,9 +29,13 @@ export default function Hud() {
           })}
         </ol>
         <span className="hidden text-xs opacity-80 sm:inline" aria-hidden="true">
-          {count}/7 verified
+          {closed ? "Case closed" : `${count}/${EXHIBITS.length} verified`}
         </span>
-        <span className="sr-only">{count} of 7 exhibits verified</span>
+        <span className="sr-only">
+          {closed
+            ? `Case closed: all ${EXHIBITS.length} exhibits verified`
+            : `${count} of ${EXHIBITS.length} exhibits verified`}
+        </span>
         <nav className="ml-auto flex items-center gap-4 text-xs sm:text-sm" aria-label="Quick links">
           <a href={RESUME_HREF} download={RESUME_FILENAME} className="hud-link">
             Resume <span className="hidden sm:inline">(PDF)</span>
