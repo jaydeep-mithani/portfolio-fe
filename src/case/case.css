@@ -1,0 +1,604 @@
+/*
+ * "Verify Me" case-file experience (/verify).
+ * Everything is scoped to .case-root, so the classic design is untouched. Inside it, this also
+ * undoes the classic site's global `* { font-family: "Share Tech"; cursor: none !important }`.
+ */
+
+.case-root {
+  --desk: #15120f;
+  --paper: #f3ead7;
+  --ink: #1a1714;
+  --red: #c8102e;
+  --green: #1d7a3e;
+  --marker: #ffde4d;
+  --note: #ffe98a;
+  --scan: #39ff88;
+  min-height: 100vh;
+  /* Tilted cards and oversized stamps must never make phones scroll sideways.
+     `clip` (unlike `hidden`) doesn't create a scroll container, so the sticky HUD keeps working. */
+  overflow-x: clip;
+  color: var(--paper);
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(ellipse 120% 80% at 50% 0%, #2b231c 0%, var(--desk) 65%);
+}
+
+.case-root,
+.case-root * {
+  font-family: var(--font-typed), "Courier New", monospace;
+  cursor: auto !important;
+}
+
+.case-root a,
+.case-root button {
+  cursor: pointer !important;
+}
+
+.case-root button:disabled {
+  cursor: progress !important;
+}
+
+.case-root :focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 3px;
+}
+
+/* ---------- Type ---------- */
+
+.case-root .f-comic,
+.case-root .f-comic * {
+  font-family: var(--font-comic), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+.case-root .f-stamp,
+.case-root .f-stamp * {
+  font-family: var(--font-stamp), Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.case-root .f-marker,
+.case-root .f-marker * {
+  font-family: var(--font-marker), "Comic Sans MS", cursive;
+}
+
+/* ---------- Paper, folder, captions ---------- */
+
+.case-root .paper {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.18 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+}
+
+.case-root .folder {
+  position: relative;
+  margin-top: 34px;
+  padding: 14px;
+  border-radius: 6px 16px 8px 8px;
+  background: linear-gradient(160deg, #dfbf7e, #c89c52);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.case-root .folder-tab {
+  position: absolute;
+  top: -32px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 22px;
+  border-radius: 12px 12px 0 0;
+  background: #dfbf7e;
+  color: rgba(26, 23, 20, 0.75);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+}
+
+.case-root .folder-sheet {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.9rem;
+  transform: rotate(0.5deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+@media (min-width: 640px) {
+  .case-root .folder-sheet {
+    padding: 2.2rem 2.4rem 2.4rem;
+  }
+}
+
+.case-root .briefing {
+  line-height: 1.6;
+}
+
+.case-root .caption {
+  display: inline-block;
+  padding: 0.3rem 0.75rem 0.25rem;
+  border: 2.5px solid #000;
+  background: var(--marker);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 #000;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+.case-root .caption-tilt {
+  margin-left: 1.5rem;
+  transform: rotate(0.8deg);
+}
+
+.case-root .note {
+  padding: 0.7rem 0.9rem 0.8rem;
+  background: var(--note);
+  color: #2a2200;
+  line-height: 1.35;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.4);
+  transform: rotate(2.5deg);
+}
+
+/* ---------- Fields and findings ---------- */
+
+.case-root .fields {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.case-root .field {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.case-root .field dt {
+  font-family: var(--font-stamp), Impact, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.case-root .field dd {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .case-root .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.05rem;
+  }
+}
+
+.case-root .findings {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.case-root .findings li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+}
+
+.case-root .findings li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.case-root mark.hl {
+  padding: 0 0.12em;
+  background: linear-gradient(transparent 12%, rgba(255, 222, 77, 0.9) 12%, rgba(255, 222, 77, 0.9) 88%, transparent 88%);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Stamps and sound effects ---------- */
+
+.case-root .stamp {
+  display: inline-block;
+  padding: 0.25em 0.6em 0.2em;
+  border: 0.14em solid currentColor;
+  border-radius: 0.3em;
+  outline: 0.06em solid currentColor;
+  outline-offset: 0.12em;
+  font-family: var(--font-stamp), Impact, sans-serif;
+  letter-spacing: 0.1em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.9;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  filter: url(#ink-rough);
+  pointer-events: none;
+  user-select: none;
+}
+
+.case-root .stamp-red {
+  color: var(--red);
+}
+
+.case-root .stamp-green {
+  color: var(--green);
+}
+
+.case-root .cover-stamp {
+  position: absolute;
+  top: 38%;
+  right: 1.2rem;
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+}
+
+.case-root .record-stamp {
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+.case-root .sfx {
+  position: absolute;
+  z-index: 5;
+  font-family: var(--font-comic), Impact, sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  letter-spacing: 0.04em;
+  color: var(--marker);
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #000;
+  opacity: 0;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.case-root .cover-sfx {
+  top: 31%;
+  right: -1.25rem;
+}
+
+.case-root .record-sfx {
+  bottom: 70%;
+  left: 55%;
+  animation: case-sfx 0.75s ease-out forwards;
+}
+
+@keyframes case-sfx {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1.2);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+/* ---------- Buttons and links ---------- */
+
+.case-root .btn-comic {
+  display: inline-block;
+  padding: 0.55rem 1.3rem 0.45rem;
+  border: 3px solid #000;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 5px 5px 0 #000;
+  font-family: var(--font-comic), Impact, sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.case-root .btn-comic:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000;
+}
+
+.case-root .btn-comic:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.case-root .btn-comic:disabled {
+  opacity: 0.75;
+  transform: none;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.case-root .btn-small {
+  padding: 0.4rem 0.9rem 0.3rem;
+  font-size: 1.05rem;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.case-root .link-quiet {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.85;
+}
+
+.case-root .link-quiet:hover {
+  color: var(--marker);
+  opacity: 1;
+}
+
+/* ---------- Evidence board ---------- */
+
+.case-root .exhibit-card {
+  position: relative;
+  padding: 1.5rem 1.2rem 1.3rem;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.case-root .exhibit-card:hover {
+  transform: rotate(0deg) translateY(-4px) !important;
+}
+
+.case-root .pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, var(--red) 60%, #7a0010);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+
+.case-root .sealed-tape {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  background: #111;
+  color: var(--paper);
+  font-family: var(--font-stamp), Impact, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+/* ---------- Employment records ---------- */
+
+.case-root .record {
+  padding: 1.5rem 1.3rem;
+  border: 2px solid rgba(26, 23, 20, 0.85);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 640px) {
+  .case-root .record {
+    padding: 2rem 2.2rem 1.9rem;
+  }
+}
+
+.case-root .record-head {
+  border-color: rgba(26, 23, 20, 0.35);
+}
+
+/* A sticky note stuck on the top corner: the first thing you read, so it sets up the question. */
+.case-root .record-note {
+  position: absolute;
+  top: -1.4rem;
+  right: -1rem;
+  max-width: 14rem;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 767px) {
+  .case-root .record-note {
+    position: static;
+    max-width: none;
+    margin-top: 1.4rem;
+    transform: rotate(-1deg);
+  }
+}
+
+.case-root .verified-line {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* The cross-check: a scanner sweeps the document before the stamp comes down. */
+.case-root .record.scanning::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(57, 255, 136, 0.1), rgba(57, 255, 136, 0.03));
+  pointer-events: none;
+}
+
+.case-root .record.scanning::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -4px;
+  left: -4px;
+  height: 3px;
+  background: var(--scan);
+  box-shadow:
+    0 0 10px var(--scan),
+    0 0 26px rgba(57, 255, 136, 0.8);
+  animation: case-scan 1.3s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes case-scan {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+.case-root .closed-banner {
+  padding: 2.2rem 1.5rem;
+  border: 2px solid rgba(26, 23, 20, 0.85);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  transform: rotate(-0.4deg);
+}
+
+/* ---------- HUD ---------- */
+
+.case-root .hud {
+  background: rgba(14, 12, 10, 0.86);
+  border-bottom: 1px solid rgba(243, 234, 215, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.case-root .seg {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1.5px solid rgba(243, 234, 215, 0.35);
+  border-radius: 3px;
+  color: rgba(243, 234, 215, 0.6);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.case-root .seg-on {
+  border-color: #2fae5f;
+  background: var(--green);
+  color: #fff;
+}
+
+.case-root .hud-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.case-root .hud-link:hover {
+  color: var(--marker);
+}
+
+/* ---------- Achievement toast ---------- */
+
+.case-root .toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 70;
+  max-width: min(22rem, calc(100vw - 2rem));
+}
+
+.case-root .toast {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 3px solid #000;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 #000;
+  animation: case-toast-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.case-root .toast-trophy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: var(--marker);
+  font-size: 1.2rem;
+}
+
+.case-root .toast-kicker {
+  color: var(--red);
+  font-size: 1.05rem;
+}
+
+.case-root .toast-close {
+  margin-left: auto;
+  padding: 0 0.2rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+@keyframes case-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.case-root .case-footer {
+  border-top: 1px solid rgba(243, 234, 215, 0.12);
+  color: rgba(243, 234, 215, 0.75);
+}
+
+/* ---------- Intro reveal ---------- */
+
+/* Hide intro pieces before first paint only when JavaScript will animate them in.
+   If the script never runs, they appear on their own after 8 seconds. */
+@media (scripting: enabled) {
+  .case-root [data-reveal] {
+    opacity: 0;
+    animation: case-reveal 0.01s linear 8s forwards;
+  }
+
+  .case-root [data-reveal="stamp"] {
+    animation-name: case-reveal-stamp;
+  }
+
+  .case-root [data-typed] {
+    visibility: hidden;
+    animation: case-reveal 0.01s linear 8s forwards;
+  }
+}
+
+@keyframes case-reveal {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes case-reveal-stamp {
+  to {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-root *,
+  .case-root *::before,
+  .case-root *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
