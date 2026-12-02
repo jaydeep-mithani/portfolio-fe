@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import CaseFile from "@/case/CaseFile";
-import type { CaseIdentity, CaseJob, CaseProject } from "@/case/types";
+import type { CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "@/case/types";
 import {
   basicDetails,
   educationInfo,
@@ -38,6 +38,14 @@ const jobs: CaseJob[] = experienceInfo.map(
   })
 );
 
+const languages: CaseLanguage[] = LanguagesData.map(({ id, name, skillLevel, proficiency, description }) => ({
+  id,
+  name,
+  level: skillLevel,
+  proficiency,
+  description,
+}));
+
 // Drop a photo at public/case/subject.jpg (or .jpeg, .png, .webp) and the ID card shows it, halftoned.
 const PHOTO_FILES = ["subject.jpg", "subject.jpeg", "subject.png", "subject.webp"];
 const photoFile = PHOTO_FILES.find((file) => existsSync(join(process.cwd(), "public", "case", file)));
@@ -62,5 +70,13 @@ const identity: CaseIdentity = {
 };
 
 export default function VerifyPage() {
-  return <CaseFile identity={identity} jobs={jobs} projects={projects} year={new Date().getFullYear()} />;
+  return (
+    <CaseFile
+      identity={identity}
+      jobs={jobs}
+      projects={projects}
+      languages={languages}
+      year={new Date().getFullYear()}
+    />
+  );
 }

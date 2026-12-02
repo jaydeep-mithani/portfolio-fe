@@ -11,22 +11,25 @@ import Hud from "./Hud";
 import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
 import { CaseProvider, useCase } from "./progress";
-import type { CaseIdentity, CaseJob, CaseProject } from "./types";
+import type { CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "./types";
 
-// Their icons are the heaviest part of the page, so these exhibits load in their own chunks
-// instead of delaying the cover. The sections are still rendered in the page's HTML.
+// The later exhibits carry the heaviest code (icon sets, the radio and its transcripts), so they
+// load in their own chunks instead of delaying the cover. The sections are still rendered in the
+// page's HTML.
 const ForensicsExhibit = dynamic(() => import("./ForensicsExhibit"));
 const WitnessExhibit = dynamic(() => import("./WitnessExhibit"));
+const LanguageExhibit = dynamic(() => import("./LanguageExhibit"));
 
 type CaseFileProps = {
   identity: CaseIdentity;
   jobs: CaseJob[];
   projects: CaseProject[];
+  languages: CaseLanguage[];
   year: number;
 };
 
 // "Verify Me": the portfolio as an identity-verification case the visitor has to close.
-export default function CaseFile({ identity, jobs, projects, year }: CaseFileProps) {
+export default function CaseFile({ identity, jobs, projects, languages, year }: CaseFileProps) {
   return (
     <CaseProvider>
       <InkFilter />
@@ -39,6 +42,7 @@ export default function CaseFile({ identity, jobs, projects, year }: CaseFilePro
         <EvidenceExhibit projects={projects} />
         <ForensicsExhibit jobs={jobs} projects={projects} />
         <WitnessExhibit jobs={jobs} />
+        <LanguageExhibit languages={languages} />
       </main>
       <CaseFooter year={year} />
       <AchievementToast />

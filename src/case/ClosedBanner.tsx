@@ -18,9 +18,11 @@ export default function ClosedBanner({ exhibit, headline, animate }: ClosedBanne
 
   const whatsNext = nextOpen
     ? `Exhibit ${nextOpen.id} is still open.`
-    : sealed > 0
-      ? `The other ${sealed} stay sealed while the investigation continues.`
-      : "Case closed.";
+    : sealed === 1
+      ? "The last one stays sealed while the investigation continues."
+      : sealed > 1
+        ? `The other ${sealed} stay sealed while the investigation continues.`
+        : "Case closed.";
 
   return (
     <div className="closed-banner paper mt-20 text-center">

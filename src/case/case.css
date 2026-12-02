@@ -1601,6 +1601,443 @@
   border-top: 1px dashed rgba(243, 234, 215, 0.25);
 }
 
+/* ---------- Exhibit F: language test ---------- */
+
+.case-root .radio-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .case-root .radio-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* The transcripts run longer than the radio, so the dial stays in reach while you read. */
+  .case-root .radio {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+/* A valve radio in a wooden cabinet. */
+.case-root .radio {
+  padding: 1.1rem;
+  border: 3px solid #000;
+  border-radius: 1.1rem;
+  background:
+    repeating-linear-gradient(97deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, #5a3720, #3a2213 55%, #26160b);
+  color: var(--paper);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.case-root .radio-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* The "magic eye" tuning tube: its dark wedge closes as the signal gets stronger. */
+.case-root .magic-eye {
+  --gap: 90deg;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 3px solid #0b0b0b;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #101010 0 22%, transparent 24%),
+    conic-gradient(from calc(var(--gap) / -2), #06210f 0 var(--gap), #3dff86 var(--gap) 100%);
+  box-shadow:
+    0 0 14px rgba(61, 255, 134, 0.35),
+    inset 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.case-root .radio-readout {
+  min-width: 0;
+}
+
+.case-root .radio-freq {
+  color: #ffcf6e;
+  font-size: 1.7rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 190, 80, 0.45);
+}
+
+.case-root .radio-freq span {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+
+.case-root .radio-status {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.case-root .radio-grille {
+  flex: 1;
+  align-self: stretch;
+  min-width: 2.5rem;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.75) 1.6px, transparent 2px) 0 0 / 9px 9px,
+    #2a180c;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* The backlit dial glass. An invisible range input sits on top, so dragging, tapping and the arrow
+   keys all tune it. The scale is inset by half the input's thumb width, so the needle lines up. */
+.case-root .dial {
+  position: relative;
+  height: 4.8rem;
+  border: 2px solid #120a04;
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 38%),
+    radial-gradient(ellipse 80% 120% at 50% 60%, #ffe6a3 0%, #f0bd62 55%, #b67b2c 100%);
+  color: #2b1a0a;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(255, 190, 90, 0.18);
+}
+
+.case-root .dial:has(.dial-input:focus-visible) {
+  outline: 3px solid var(--marker);
+  outline-offset: 3px;
+}
+
+.case-root .dial-scale {
+  position: absolute;
+  inset: 0 22px;
+}
+
+.case-root .dial-ticks {
+  position: absolute;
+  top: 1.45rem;
+  right: 0;
+  left: 0;
+  height: 0.7rem;
+  border-right: 2px solid currentColor;
+  background:
+    repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 10%) top / 100% 100% no-repeat,
+    repeating-linear-gradient(to right, rgba(43, 26, 10, 0.6) 0 1px, transparent 1px 2.5%) bottom / 100% 55%
+      no-repeat;
+}
+
+.case-root .dial-mark {
+  position: absolute;
+  top: 0.3rem;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 639px) {
+  .case-root .dial-mark-minor {
+    display: none;
+  }
+}
+
+.case-root .dial-station {
+  position: absolute;
+  top: 2.55rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.case-root .dial-station::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgba(43, 26, 10, 0.35);
+}
+
+.case-root .dial-station.is-found::before {
+  background: var(--red);
+  box-shadow: 0 0 6px rgba(200, 16, 46, 0.6);
+}
+
+.case-root .dial-needle {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(200, 16, 46, 0.65);
+  pointer-events: none;
+}
+
+.case-root .dial-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: grab !important;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.case-root .dial-input:active {
+  cursor: grabbing !important;
+}
+
+.case-root .dial-input::-webkit-slider-runnable-track {
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.case-root .dial-input::-webkit-slider-thumb {
+  width: 44px;
+  height: 4.8rem;
+  border: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.case-root .dial-input::-moz-range-track {
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.case-root .dial-input::-moz-range-thumb {
+  width: 44px;
+  height: 4.8rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* What the radio is picking up: static, a station breaking through, then the clear answer. */
+.case-root .radio-ticker {
+  height: calc(2 * 1.75em + 1.4rem);
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #0d0a06;
+  color: #ffcf6e;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  text-shadow: 0 0 6px rgba(255, 190, 80, 0.4);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.case-root .radio-ticker span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.case-root .radio-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "presets presets"
+    "down up";
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .case-root .radio-controls {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "down presets up";
+  }
+}
+
+.case-root .radio-presets {
+  display: grid;
+  grid-area: presets;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.case-root .radio-seek-down {
+  grid-area: down;
+}
+
+.case-root .radio-seek-up {
+  grid-area: up;
+}
+
+/* Cream bakelite keys that sink when pressed. */
+.case-root .radio-key {
+  display: grid;
+  place-items: center;
+  gap: 0.15rem;
+  min-height: 3rem;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid #000;
+  border-radius: 0.45rem;
+  background: linear-gradient(#f6ecd6, #d6c29d);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.1;
+  box-shadow:
+    0 4px 0 #6b5638,
+    0 6px 10px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.case-root .radio-key:active,
+.case-root .radio-key.is-on {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #6b5638,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.case-root .radio-key.is-on {
+  background: linear-gradient(#ffe7a6, #f3c55e);
+}
+
+.case-root .radio-key[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+.case-root .radio-key[aria-disabled="true"]:active {
+  transform: none;
+  box-shadow:
+    0 4px 0 #6b5638,
+    0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+.case-root .radio-key small {
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.case-root .radio-seek {
+  padding-inline: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* The transcript of the last station that came in clear. */
+.case-root .intercept-slot {
+  transform: rotate(0.6deg);
+}
+
+.case-root .intercept {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.8rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  animation: case-unseal 0.3s ease-out both;
+}
+
+.case-root .intercept-empty {
+  display: grid;
+  place-content: center;
+  min-height: 16rem;
+  text-align: center;
+}
+
+/* Beside the title when there's room; otherwise on its own line, pushed to the right. */
+.case-root .intercept-stamp {
+  margin: 0.8rem 0.4rem 0.6rem auto;
+  font-size: 1.05rem;
+}
+
+.case-root .fluency {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.case-root .fluency-bar {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 13rem;
+  height: 0.85rem;
+  border: 2px solid var(--ink);
+  background: rgba(26, 23, 20, 0.08);
+}
+
+.case-root .fluency-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+
+/* Paper-colored gaps cut the bar into ten segments. */
+.case-root .fluency-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--paper) calc(10% - 1px) 10%);
+}
+
+.case-root .transcript {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.case-root .transcript > div {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.case-root .transcript dt {
+  color: var(--red);
+  font-family: var(--font-stamp), Impact, sans-serif;
+}
+
+.case-root .transcript-answer {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.case-root .translation {
+  padding-left: 2.3rem;
+  line-height: 1.55;
+}
+
+.case-root .translation .f-stamp {
+  margin-right: 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+}
+
+.case-root .intercept-note {
+  display: inline-block;
+  max-width: 19rem;
+}
+
 /* ---------- HUD ---------- */
 
 .case-root .hud {

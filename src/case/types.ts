@@ -22,6 +22,15 @@ export type CaseProject = {
   code: string | null;
 };
 
+// One language the subject speaks, for Exhibit F. `level` and `proficiency` are as claimed in the data.
+export type CaseLanguage = {
+  id: string;
+  name: string;
+  level: string;
+  proficiency: number;
+  description: string;
+};
+
 // Everything Exhibit A (identity) shows, gathered on the server from src/constants/data.ts.
 export type CaseIdentity = {
   firstName: string;

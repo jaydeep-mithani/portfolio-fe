@@ -17,7 +17,7 @@ export const EXHIBITS = [
   { id: "C", title: "Physical evidence", subtitle: "Projects you can inspect", target: "#exhibit-c" },
   { id: "D", title: "Forensics", subtitle: "What the code says", target: "#exhibit-d" },
   { id: "E", title: "Witness statements", subtitle: "What others say", target: "#exhibit-e" },
-  { id: "F", title: "Language test", subtitle: "Five languages, one interview", target: null },
+  { id: "F", title: "Language test", subtitle: "Five languages, one interview", target: "#exhibit-f" },
   { id: "G", title: "Final interview", subtitle: "Contact the subject", target: null },
 ] as const;
 
