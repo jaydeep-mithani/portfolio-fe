@@ -5,12 +5,17 @@ import AchievementToast from "./AchievementToast";
 import Cover from "./Cover";
 import EmploymentRecords from "./EmploymentRecords";
 import EvidenceExhibit from "./EvidenceExhibit";
+import dynamic from "next/dynamic";
 import ExhibitBoard from "./ExhibitBoard";
 import Hud from "./Hud";
 import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
 import { CaseProvider, useCase } from "./progress";
 import type { CaseIdentity, CaseJob, CaseProject } from "./types";
+
+// Its tech-stack icons are the heaviest part of the page, so they load in their own chunk
+// instead of delaying the cover. The section is still rendered in the page's HTML.
+const ForensicsExhibit = dynamic(() => import("./ForensicsExhibit"));
 
 type CaseFileProps = {
   identity: CaseIdentity;
@@ -31,6 +36,7 @@ export default function CaseFile({ identity, jobs, projects, year }: CaseFilePro
         <IdentityExhibit identity={identity} />
         <EmploymentRecords jobs={jobs} />
         <EvidenceExhibit projects={projects} />
+        <ForensicsExhibit jobs={jobs} projects={projects} />
       </main>
       <CaseFooter year={year} />
       <AchievementToast />

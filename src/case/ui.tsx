@@ -36,7 +36,7 @@ export function Highlight({ text }: { text: string }) {
 
 type StampProps = {
   label: string;
-  tone: "red" | "green" | "blue";
+  tone: "red" | "green" | "blue" | "uv";
   animate?: boolean;
   className?: string;
 };

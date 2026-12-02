@@ -235,6 +235,18 @@
   color: #1f4e9c;
 }
 
+/* For dark surfaces, where multiply would make the ink vanish. */
+.case-root .stamp-uv {
+  color: #c9b6ff;
+  mix-blend-mode: screen;
+}
+
+/* Cross-exhibit links land below the sticky HUD. */
+.case-root [id^="record-"],
+.case-root [id^="evidence-"] {
+  scroll-margin-top: 5rem;
+}
+
 .case-root .cover-stamp {
   position: absolute;
   top: 38%;
@@ -1164,6 +1176,221 @@
 
 .case-root .report-body {
   animation: case-unseal 0.3s ease-out both;
+}
+
+/* ---------- Exhibit D: forensics ---------- */
+
+.case-root .lab-top {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .case-root .lab-top {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* The fingerprint scanner: a UV-lit glass pad you press and hold. */
+.case-root .scanner {
+  --p: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 16rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 1.2rem;
+  background: radial-gradient(circle at 50% 40%, #1d1633, #0b0912 70%);
+  box-shadow:
+    0 0 0 6px #241c3a,
+    0 24px 48px rgba(0, 0, 0, 0.6),
+    inset 0 0 calc(20px + var(--p) * 40px) rgba(179, 136, 255, calc(0.12 + var(--p) * 0.3));
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.case-root .scanner svg {
+  width: 62%;
+  height: auto;
+}
+
+.case-root .print-base {
+  stroke: rgba(207, 196, 255, 0.22);
+}
+
+.case-root .print-lit {
+  stroke: #d4c4ff;
+  filter: drop-shadow(0 0 3px rgba(179, 136, 255, 0.95));
+}
+
+.case-root .scan-line {
+  position: absolute;
+  top: calc(84% - var(--p) * 68%);
+  right: 14%;
+  left: 14%;
+  height: 2px;
+  background: #b388ff;
+  box-shadow: 0 0 12px #b388ff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.case-root .scanner.is-holding .scan-line {
+  opacity: 1;
+}
+
+.case-root .scan-readout {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 50%;
+  color: rgba(212, 196, 255, 0.8);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  transform: translateX(-50%);
+}
+
+.case-root .scanner.is-lifted {
+  cursor: default !important;
+}
+
+.case-root .lab-readout {
+  padding: 1.2rem 1.3rem;
+  border: 3px solid #000;
+  background: #0e0b17;
+  color: #d9ccff;
+  line-height: 1.6;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.case-root .trays {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .case-root .trays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-root .tray-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Sample trays: a dark lab bench, so the stack's icons (made for the classic dark site) read well. */
+.case-root .tray {
+  position: relative;
+  padding: 1.1rem 1.1rem 1.3rem;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(122, 162, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(#121a21, #0d1318);
+  color: #cfe3ff;
+  box-shadow:
+    inset 0 0 0 1px rgba(122, 162, 255, 0.12),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.case-root .tray-stamp {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Room for the ANALYZED stamp, so it never covers the tray's title. */
+.case-root .tray > h3 {
+  padding-right: 6.5rem;
+}
+
+.case-root .tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr));
+  gap: 0.6rem;
+}
+
+.case-root .sample {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 6.2rem;
+  padding: 0.75rem 0.35rem 0.6rem;
+  border: 1px solid rgba(207, 227, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.case-root button.sample:hover {
+  border-color: rgba(179, 136, 255, 0.6);
+}
+
+.case-root .sample-icon {
+  display: grid;
+  place-items: center;
+  height: 2.6rem;
+}
+
+/* Unidentified samples: blurred, but the colors still hint at what they are. */
+.case-root .sample.is-hidden {
+  color: rgba(207, 227, 255, 0.4);
+}
+
+.case-root .sample.is-hidden .sample-icon {
+  opacity: 0.45;
+  filter: blur(5px) grayscale(0.4);
+}
+
+.case-root .sample.is-fresh {
+  animation: case-identify 0.5s ease-out both;
+}
+
+.case-root .sample.is-selected {
+  border-color: #b388ff;
+  box-shadow:
+    0 0 0 2px rgba(179, 136, 255, 0.5),
+    0 0 18px rgba(179, 136, 255, 0.35);
+}
+
+.case-root .lab-result {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(179, 136, 255, 0.45);
+  border-radius: 8px;
+  background: rgba(179, 136, 255, 0.08);
+  animation: case-unseal 0.3s ease-out both;
+}
+
+@keyframes case-identify {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
 /* ---------- HUD ---------- */

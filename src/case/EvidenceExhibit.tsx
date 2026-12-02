@@ -134,7 +134,7 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
         {projects.map((project, index) => {
           const inspected = records.includes(recordId(project));
           return (
-            <li key={project.id}>
+            <li key={project.id} id={`evidence-${project.id}`}>
               <button
                 type="button"
                 className={`evidence-bag${inspected ? " is-inspected" : ""}`}
