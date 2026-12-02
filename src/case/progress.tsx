@@ -14,7 +14,7 @@ import {
 export const EXHIBITS = [
   { id: "A", title: "Identity", subtitle: "Who is this person, really?", target: "#exhibit-a" },
   { id: "B", title: "Employment records", subtitle: "Four employers, cross-checked", target: "#exhibit-b" },
-  { id: "C", title: "Physical evidence", subtitle: "Projects you can inspect", target: null },
+  { id: "C", title: "Physical evidence", subtitle: "Projects you can inspect", target: "#exhibit-c" },
   { id: "D", title: "Forensics", subtitle: "What the code says", target: null },
   { id: "E", title: "Witness statements", subtitle: "What others say", target: null },
   { id: "F", title: "Language test", subtitle: "Five languages, one interview", target: null },

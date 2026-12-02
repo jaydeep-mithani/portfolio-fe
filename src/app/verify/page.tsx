@@ -1,8 +1,27 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import CaseFile from "@/case/CaseFile";
-import type { CaseIdentity, CaseJob } from "@/case/types";
-import { basicDetails, educationInfo, experienceInfo, LanguagesData, profileLinks } from "@/constants/data";
+import type { CaseIdentity, CaseJob, CaseProject } from "@/case/types";
+import {
+  basicDetails,
+  educationInfo,
+  experienceInfo,
+  LanguagesData,
+  profileLinks,
+  projectsData,
+} from "@/constants/data";
+
+const present = (value: string | null | undefined) => (value && value.trim() ? value : null);
+
+const projects: CaseProject[] = projectsData.map(({ id, title, description, skills, thumbnail, url, code }) => ({
+  id,
+  title,
+  description,
+  skills,
+  thumbnail: present(thumbnail),
+  url: present(url),
+  code: present(code),
+}));
 
 // Only plain data crosses to the client; the icon-heavy data module stays on the server.
 const jobs: CaseJob[] = experienceInfo.map(({ id, role, company, location, context, points, start, end }) => ({
@@ -40,5 +59,5 @@ const identity: CaseIdentity = {
 };
 
 export default function VerifyPage() {
-  return <CaseFile identity={identity} jobs={jobs} year={new Date().getFullYear()} />;
+  return <CaseFile identity={identity} jobs={jobs} projects={projects} year={new Date().getFullYear()} />;
 }

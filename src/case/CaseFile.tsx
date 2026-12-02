@@ -4,21 +4,23 @@ import Link from "next/link";
 import AchievementToast from "./AchievementToast";
 import Cover from "./Cover";
 import EmploymentRecords from "./EmploymentRecords";
+import EvidenceExhibit from "./EvidenceExhibit";
 import ExhibitBoard from "./ExhibitBoard";
 import Hud from "./Hud";
 import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
 import { CaseProvider, useCase } from "./progress";
-import type { CaseIdentity, CaseJob } from "./types";
+import type { CaseIdentity, CaseJob, CaseProject } from "./types";
 
 type CaseFileProps = {
   identity: CaseIdentity;
   jobs: CaseJob[];
+  projects: CaseProject[];
   year: number;
 };
 
 // "Verify Me": the portfolio as an identity-verification case the visitor has to close.
-export default function CaseFile({ identity, jobs, year }: CaseFileProps) {
+export default function CaseFile({ identity, jobs, projects, year }: CaseFileProps) {
   return (
     <CaseProvider>
       <InkFilter />
@@ -28,6 +30,7 @@ export default function CaseFile({ identity, jobs, year }: CaseFileProps) {
         <ExhibitBoard />
         <IdentityExhibit identity={identity} />
         <EmploymentRecords jobs={jobs} />
+        <EvidenceExhibit projects={projects} />
       </main>
       <CaseFooter year={year} />
       <AchievementToast />

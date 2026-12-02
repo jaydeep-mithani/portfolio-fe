@@ -10,6 +10,17 @@ export type CaseJob = {
   end: string;
 };
 
+// One project, shown as an evidence bag in Exhibit C.
+export type CaseProject = {
+  id: string;
+  title: string;
+  description: string;
+  skills: string[];
+  thumbnail: string | null;
+  url: string | null;
+  code: string | null;
+};
+
 // Everything Exhibit A (identity) shows, gathered on the server from src/constants/data.ts.
 export type CaseIdentity = {
   firstName: string;
