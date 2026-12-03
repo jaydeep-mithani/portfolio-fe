@@ -65,7 +65,7 @@ const Contact = () => {
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
 
       // Send email to you
-      await sendEmail(
+      const sent = await sendEmail(
         {
           sender_name: formData.name,
           sender_email: formData.email,
@@ -76,8 +76,11 @@ const Contact = () => {
         templateID,
         publicKey
       );
+      // sendEmail reports a failure in its result instead of throwing.
+      if (!sent.success) throw sent.error ?? new Error("Email not sent");
 
-      // Send confirmation email to sender
+      // Send confirmation email to sender. If only this one fails, the message
+      // still reached you, so the visitor still sees the success message.
       await sendEmail(
         {
           sender_name: formData.name,
