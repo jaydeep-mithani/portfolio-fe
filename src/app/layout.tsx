@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Doto, Share_Tech, Share_Tech_Mono } from "next/font/google";
-import { CustomCursor, Nav, ScrollProgressIndicator } from "@/components";
 import "@/lib/fontawesome";
 import "./globals.css";
-import { Footer } from "@/sections";
 
 const doto = Doto({
   variable: "--font-rouge-script",
@@ -39,11 +37,7 @@ export default function RootLayout({
       <body
         className={`${shareTech.variable} ${shareTechMono.variable} ${doto.variable} antialiased bg-gray-900 text-white overflow-x-hidden`}
       >
-        <CustomCursor />
-        <ScrollProgressIndicator />
-        <Nav />
         {children}
-        <Footer />
       </body>
     </html>
   );

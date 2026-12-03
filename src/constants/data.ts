@@ -312,7 +312,7 @@ export const projectsData = [
       "https://res.cloudinary.com/dc6bzvxz8/image/upload/v1755784738/logo_2_b1phxp.png",
     title: "Theme Switcher",
     description:
-      "A small 3 page website that switches between three unique selection of themes, and persists the theme after refresh or when revisiting. The themes in question are not mere dark/ligth modes, but the entire look and feel changes drastically including the color scheme, layout, fonts, spacing etc. while maintaining mobile responsiveness and best code practices.",
+      "A small 3 page website that switches between three unique selection of themes, and persists the theme after refresh or when revisiting. The themes in question are not mere dark/light modes, but the entire look and feel changes drastically including the color scheme, layout, fonts, spacing etc. while maintaining mobile responsiveness and best code practices.",
     skills: [
       "React",
       "Next.js",
@@ -320,7 +320,7 @@ export const projectsData = [
       "Tailwind CSS",
       "Tailwind Layers",
       "Context API",
-      "Lucid-react",
+      "Lucide React",
       "App Router",
       "GitHub",
       "Vercel",
@@ -334,7 +334,7 @@ export const projectsData = [
       "https://res.cloudinary.com/dc6bzvxz8/image/upload/v1755787965/Untitled-3_iadnry.png",
     title: "Pet Pod (Code Name)",
     description:
-      "A team driven project, code named \"Pet Pod\" is a compassionate platform dedicated to pet adoption, not sales. Whether you're looking to rehome a beloved pet or find your perfect furry companion, we make meaningful connections happen. Users can create adoption posts with photos and details, or browse available pets to find their match. Our mission is simple: ensuring every pet finds a loving, trustworthy home where they'll be cherished. Currently in early development, upon initial releasse we'll be building features based on community feedback to create the best possible experience for pets and their future families. Help us in giving every furball the loving home they deserve.",
+      "A team driven project, code named \"Pet Pod\" is a compassionate platform dedicated to pet adoption, not sales. Whether you're looking to rehome a beloved pet or find your perfect furry companion, we make meaningful connections happen. Users can create adoption posts with photos and details, or browse available pets to find their match. Our mission is simple: ensuring every pet finds a loving, trustworthy home where they'll be cherished. Currently in early development, upon initial release we'll be building features based on community feedback to create the best possible experience for pets and their future families. Help us in giving every furball the loving home they deserve.",
     skills: [
       "React",
       "Next.js",
@@ -344,8 +344,8 @@ export const projectsData = [
       "Springboot",
       "Java",
       "Firebase",
-      "Lucid-react",
-      "Git Barnch Rules",
+      "Lucide React",
+      "Git Branch Rules",
       "CI/CD",
       "Agile Methodologies",
       "vercel",
@@ -413,7 +413,7 @@ export const projectsData = [
       "https://res.cloudinary.com/dc6bzvxz8/image/upload/v1755783234/Untitled-2_mbakit.png",
     title: "Farm App",
     description:
-      "A fully animated landing page I developed as an assignment project, without using create-react-app or any other boilerpate. Implemented full setup from scratch, used tailwind css for styling and pure javascript for all animations.",
+      "A fully animated landing page I developed as an assignment project, without using create-react-app or any other boilerplate. Implemented full setup from scratch, used tailwind css for styling and pure javascript for all animations.",
     skills: [
       "React",
       "Javascript",
@@ -547,6 +547,9 @@ export const LanguagesData = [
 ];
 
 export const basicDetails = {
+  firstName: "Jaydeep",
+  lastName: "Mithani",
+  role: "Full Stack Software Engineer",
   about:
     "Full Stack Software Engineer with 4+ years of experience building scalable, performant web applications with React, Next.js, TypeScript and Node.js",
   professionalJourney:
@@ -555,3 +558,41 @@ export const basicDetails = {
   phone: "+91 90547 22745",
   location: "Pune, India",
 };
+
+export const educationInfo = [
+  {
+    id: "be",
+    degree: "Bachelor of Engineering (B.E.), Computer Engineering",
+    school: "Gujarat Technological University",
+    start: "2020",
+    end: "2023",
+  },
+  {
+    id: "diploma",
+    degree: "Diploma in Computer Engineering",
+    school: "Gujarat Technological University",
+    start: "2017",
+    end: "2020",
+  },
+];
+
+export const profileLinks = [
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "jaydeep-mithani",
+    url: "https://github.com/jaydeep-mithani",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "jaydeep-mithani",
+    url: "https://linkedin.com/in/jaydeep-mithani",
+  },
+  {
+    id: "portfolio",
+    label: "Portfolio",
+    handle: "jaydeepmithani.vercel.app",
+    url: "https://jaydeepmithani.vercel.app",
+  },
+];
