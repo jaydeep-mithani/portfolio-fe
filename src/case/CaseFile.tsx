@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import AchievementToast from "./AchievementToast";
 import Cover from "./Cover";
 import EmploymentRecords from "./EmploymentRecords";
@@ -10,6 +9,7 @@ import ExhibitBoard from "./ExhibitBoard";
 import Hud from "./Hud";
 import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
+import { useKeepPlace } from "./place";
 import { CaseProvider, useCase } from "./progress";
 import type { CaseContact, CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "./types";
 
@@ -32,6 +32,8 @@ type CaseFileProps = {
 
 // "Verify Me": the portfolio as an identity-verification case the visitor has to close.
 export default function CaseFile({ identity, jobs, projects, languages, contact, year }: CaseFileProps) {
+  useKeepPlace();
+
   return (
     <CaseProvider>
       <InkFilter />
@@ -61,9 +63,9 @@ function CaseFooter({ year }: { year: number }) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 text-sm">
         <p>Case file assembled by the subject. © {year} Jaydeep Mithani.</p>
         <div className="flex items-center gap-5">
-          <Link href={CLASSIC_HREF} className="link-quiet">
+          <a href={CLASSIC_HREF} className="link-quiet">
             Classic portfolio
-          </Link>
+          </a>
           <button
             type="button"
             className="link-quiet"
