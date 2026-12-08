@@ -40,19 +40,30 @@ export function useKeepPlace() {
       if (top !== undefined) window.scrollBy({ top: top - place.top, behavior: "instant" });
     });
 
-    const stop = () => {
-      observer.disconnect();
+    let frame = 0;
+    let timer = 0;
+    const cancelWait = () => {
+      window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
+    };
+    // Browsers don't draw background tabs, so the wait starts when the visitor first sees the page, and
+    // starts over if they leave it and come back.
+    const wait = () => {
+      cancelWait();
+      frame = window.requestAnimationFrame(() => {
+        timer = window.setTimeout(stop, SETTLE_MS);
+      });
+    };
+    const stop = () => {
+      cancelWait();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", wait);
       TAKEOVER.forEach((type) => window.removeEventListener(type, stop, true));
     };
-    // A background tab doesn't lay itself out, so the wait starts over until the visitor gets to it.
-    const settle = () => {
-      if (document.hidden) timer = window.setTimeout(settle, SETTLE_MS);
-      else stop();
-    };
-    let timer = window.setTimeout(settle, SETTLE_MS);
 
+    wait();
     observer.observe(document.body);
+    document.addEventListener("visibilitychange", wait);
     TAKEOVER.forEach((type) => window.addEventListener(type, stop, { capture: true, passive: true }));
     return stop;
   }, [openedHere]);
