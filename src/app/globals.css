@@ -23,8 +23,13 @@
 
 * {
   font-family: "Share Tech", sans-serif;
-  cursor: none !important;
   scroll-behavior: smooth;
+}
+
+/* The classic site draws its own pointer. Hide the real one only while that is on the page, so
+   other pages (like the 404) keep theirs. */
+:root:has(.cursor-dot) * {
+  cursor: none !important;
 }
 
 body {
