@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import AchievementToast from "./AchievementToast";
 import Cover from "./Cover";
 import EmploymentRecords from "./EmploymentRecords";
@@ -64,9 +63,9 @@ function CaseFooter({ year }: { year: number }) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 text-sm">
         <p>Case file assembled by the subject. © {year} Jaydeep Mithani.</p>
         <div className="flex items-center gap-5">
-          <Link href={CLASSIC_HREF} className="link-quiet">
+          <a href={CLASSIC_HREF} className="link-quiet">
             Classic portfolio
-          </Link>
+          </a>
           <button
             type="button"
             className="link-quiet"

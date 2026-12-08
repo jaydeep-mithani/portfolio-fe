@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 // A spot on the page: the id of a section, and how far below the top of the screen it sits.
 type Place = { id: string; top: number };
@@ -13,12 +13,6 @@ const TAKEOVER = ["wheel", "pointerdown", "keydown", "click"] as const;
 // returning visitor would end up exhibits away from the one they linked to or were reading. This
 // holds their place until the page has settled or they take over.
 export function useKeepPlace() {
-  // The exhibits are in the page's HTML before React starts. If they aren't there yet, the visitor is
-  // coming back from the classic site, and their place is already being restored.
-  const [openedHere] = useState(
-    () => typeof document !== "undefined" && document.getElementById("exhibit-a") !== null
-  );
-
   useEffect(() => {
     document.addEventListener("visibilitychange", savePlace);
     window.addEventListener("pagehide", savePlace);
@@ -29,7 +23,7 @@ export function useKeepPlace() {
   }, []);
 
   useEffect(() => {
-    const place = openedHere ? startingPlace() : undefined;
+    const place = startingPlace();
     if (!place) return;
 
     let height = document.body.offsetHeight;
@@ -66,7 +60,7 @@ export function useKeepPlace() {
     document.addEventListener("visibilitychange", wait);
     TAKEOVER.forEach((type) => window.addEventListener(type, stop, { capture: true, passive: true }));
     return stop;
-  }, [openedHere]);
+  }, []);
 }
 
 // After a reload the visitor belongs where they were and, after following a link, at what it points to.

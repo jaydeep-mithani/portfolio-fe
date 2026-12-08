@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { CLASSIC_HREF, RESUME_FILENAME, RESUME_HREF } from "./links";
 import { EXHIBITS, useCase } from "./progress";
 
@@ -40,10 +39,10 @@ export default function Hud() {
           <a href={RESUME_HREF} download={RESUME_FILENAME} className="hud-link">
             Resume <span className="hidden sm:inline">(PDF)</span>
           </a>
-          <Link href={CLASSIC_HREF} className="hud-link whitespace-nowrap">
+          <a href={CLASSIC_HREF} className="hud-link whitespace-nowrap">
             <span className="hidden sm:inline">Just the facts →</span>
             <span className="sm:hidden">Facts →</span>
-          </Link>
+          </a>
         </nav>
       </div>
     </header>

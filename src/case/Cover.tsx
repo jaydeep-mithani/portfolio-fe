@@ -1,7 +1,6 @@
 "use client";
 
 import gsap from "gsap";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { CLASSIC_HREF } from "./links";
 import { prefersReducedMotion } from "./motion";
@@ -140,9 +139,9 @@ export default function Cover({ location }: { location: string }) {
           <a href="#case-board" className="btn-comic">
             Open the case file
           </a>
-          <Link href={CLASSIC_HREF} className="link-quiet">
+          <a href={CLASSIC_HREF} className="link-quiet">
             Skip to the facts →
-          </Link>
+          </a>
         </div>
         <p className="mt-4 text-xs opacity-60" data-reveal="actions">
           Your progress is saved on this device.

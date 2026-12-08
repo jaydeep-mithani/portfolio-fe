@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const Footer = () => {
   return (
     <footer className="py-8 border-t border-gray-800">
@@ -10,12 +8,13 @@ const Footer = () => {
         </p>
         <p className="mt-3 text-gray-400">
           This is the classic version of my portfolio.{" "}
-          <Link
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- src/case/links.ts says why */}
+          <a
             href="/"
             className="inline-block text-purple-400 hover:text-purple-300 transition-colors"
           >
             Try the interactive one →
-          </Link>
+          </a>
         </p>
       </div>
     </footer>
