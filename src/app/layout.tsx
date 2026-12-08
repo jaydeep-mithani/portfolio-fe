@@ -22,9 +22,12 @@ const shareTechMono = Share_Tech_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jaydeepmithani.vercel.app"),
   title: "Jaydeep Mithani | Full Stack Software Engineer",
   description:
     "Portfolio of Jaydeep Mithani, a Full Stack Software Engineer building fast, scalable web applications with React, Next.js, TypeScript, Node.js and PostgreSQL.",
+  // Link previews show each page's own title and description, and the picture from opengraph-image.tsx.
+  openGraph: { type: "website", url: "./" },
 };
 
 export default function RootLayout({
