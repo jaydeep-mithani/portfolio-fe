@@ -10,6 +10,7 @@ import ExhibitBoard from "./ExhibitBoard";
 import Hud from "./Hud";
 import IdentityExhibit from "./IdentityExhibit";
 import { CLASSIC_HREF } from "./links";
+import { useKeepPlace } from "./place";
 import { CaseProvider, useCase } from "./progress";
 import type { CaseContact, CaseIdentity, CaseJob, CaseLanguage, CaseProject } from "./types";
 
@@ -32,6 +33,8 @@ type CaseFileProps = {
 
 // "Verify Me": the portfolio as an identity-verification case the visitor has to close.
 export default function CaseFile({ identity, jobs, projects, languages, contact, year }: CaseFileProps) {
+  useKeepPlace();
+
   return (
     <CaseProvider>
       <InkFilter />
