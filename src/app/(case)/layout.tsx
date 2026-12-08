@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Bangers, Black_Ops_One, Courier_Prime, Permanent_Marker } from "next/font/google";
 import "@/case/case.css";
 
@@ -7,13 +6,9 @@ const stamp = Black_Ops_One({ variable: "--font-stamp", subsets: ["latin"], weig
 const typed = Courier_Prime({ variable: "--font-typed", subsets: ["latin"], weight: ["400", "700"] });
 const marker = Permanent_Marker({ variable: "--font-marker", subsets: ["latin"], weight: "400" });
 
-export const metadata: Metadata = {
-  title: "Case File: Jaydeep Mithani | Verify Me",
-  description:
-    "An interactive case file. Verify Jaydeep Mithani's claims as a Full Stack Software Engineer, one piece of evidence at a time.",
-};
-
-export default function VerifyLayout({
+// The case file is the front page, so it keeps the site's own title and description from the root
+// layout: in search results and link previews, "Case File: <name>" could pass for a court case.
+export default function CaseLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

@@ -1,5 +1,5 @@
-// Where the classic portfolio lives. When the case file takes over "/", change this to "/classic".
-export const CLASSIC_HREF = "/";
+// Where the classic portfolio lives (src/app/classic).
+export const CLASSIC_HREF = "/classic";
 
 export const RESUME_HREF = "/docs/Resume.pdf";
 export const RESUME_FILENAME = "Jaydeep Mithani Resume.pdf";
