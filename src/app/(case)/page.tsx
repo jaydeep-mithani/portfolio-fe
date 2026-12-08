@@ -50,7 +50,7 @@ const contact: CaseContact = {
   email: basicDetails.email,
   phone: basicDetails.phone,
   whatsapp: `https://wa.me/${basicDetails.phone.replace(/\D/g, "")}`,
-  // The portfolio link points back at this site, so the contact desk leaves it out.
+  // The portfolio link only leads to the classic version of this site, so the contact desk leaves it out.
   links: profileLinks
     .filter((link) => link.id !== "portfolio")
     .map(({ id, label, handle, url }) => ({ id, label, handle, url })),
@@ -79,7 +79,7 @@ const identity: CaseIdentity = {
   photo: photoFile ? `/case/${photoFile}` : null,
 };
 
-export default function VerifyPage() {
+export default function Home() {
   return (
     <CaseFile
       identity={identity}

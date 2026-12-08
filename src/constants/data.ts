@@ -303,7 +303,7 @@ export const projectsData = [
       "Vercel",
       "Photoshop",
     ],
-    url: "https://jaydeepmithani.vercel.app",
+    url: "https://jaydeepmithani.vercel.app/classic",
     code: "https://github.com/jaydeep-mithani/portfolio-fe",
   },
   {
@@ -593,6 +593,6 @@ export const profileLinks = [
     id: "portfolio",
     label: "Portfolio",
     handle: "jaydeepmithani.vercel.app",
-    url: "https://jaydeepmithani.vercel.app",
+    url: "https://jaydeepmithani.vercel.app/classic",
   },
 ];

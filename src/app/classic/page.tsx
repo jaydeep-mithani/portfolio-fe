@@ -8,7 +8,7 @@ import {
 } from "@/sections";
 import { Fragment } from "react";
 
-export default function Home() {
+export default function ClassicPage() {
   return (
     <Fragment>
       <Hero />

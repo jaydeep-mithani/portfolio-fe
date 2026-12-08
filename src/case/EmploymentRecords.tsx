@@ -11,7 +11,7 @@ import { Field, Highlight, Stamp } from "./ui";
 // Investigator's sticky notes, keyed by the job ids in src/constants/data.ts.
 const NOTES: Record<string, string> = {
   techbulls: "230x faster?! Find out how.",
-  xora: "The startup shut down, not the candidate. Founder's statement: Exhibit E.",
+  xora: "The startup shut down, but its founder still vouches for the candidate. See Exhibit E.",
   hdm: "Led 3 junior devs on a US contract. Leadership: noted.",
   bonzark: "First job, and already 1M+ monthly users.",
 };

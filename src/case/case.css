@@ -1,7 +1,7 @@
 /*
- * "Verify Me" case-file experience (/verify).
- * Everything is scoped to .case-root, so the classic design is untouched. Inside it, this also
- * undoes the classic site's global `* { font-family: "Share Tech"; cursor: none !important }`.
+ * "Verify Me" case-file experience (the front page).
+ * Everything is scoped to .case-root, so the classic design is untouched. Inside it, this also sets
+ * its own fonts and cursors over the classic site's global ones.
  */
 
 .case-root {
