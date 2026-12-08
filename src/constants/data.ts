@@ -259,7 +259,7 @@ export const projectsData = [
       "GitHub",
     ],
     url: "https://www.hairhouse.com.au/",
-    code: "https://github.com/jaydeep-mithani/Hairhouse",
+    code: null,
   },
   {
     id: "xora",
