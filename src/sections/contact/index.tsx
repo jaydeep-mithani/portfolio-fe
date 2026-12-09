@@ -3,12 +3,18 @@
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { sendEmail } from "@/lib/email/sendEmail";
+import { EMAILJS, FORMS_CAN_SEND } from "@/lib/email/settings";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGithub,
   faLinkedin,
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
+import {
+  faEnvelope,
+  faLocationDot,
+  faPhone,
+} from "@fortawesome/free-solid-svg-icons";
 import { basicDetails } from "@/constants/data";
 
 const Contact = () => {
@@ -24,7 +30,7 @@ const Contact = () => {
 
   useEffect(() => {
     // Initialize EmailJS
-    emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!);
+    if (FORMS_CAN_SEND) emailjs.init(EMAILJS.publicKey);
   }, []);
 
   useEffect(() => {
@@ -58,11 +64,12 @@ const Contact = () => {
     setStatus("idle");
 
     try {
-      const serviceID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
-      const templateID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
-      const confirmationTemplateID =
-        process.env.NEXT_PUBLIC_EMAILJS_CONFIRMATION_TEMPLATE_ID!;
-      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
+      const {
+        serviceId: serviceID,
+        templateId: templateID,
+        copyTemplateId: confirmationTemplateID,
+        publicKey,
+      } = EMAILJS;
 
       // Send email to you
       const sent = await sendEmail(
@@ -81,17 +88,19 @@ const Contact = () => {
 
       // Send confirmation email to sender. If only this one fails, the message
       // still reached you, so the visitor still sees the success message.
-      await sendEmail(
-        {
-          sender_name: formData.name,
-          sender_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        },
-        serviceID,
-        confirmationTemplateID,
-        publicKey
-      );
+      if (confirmationTemplateID) {
+        await sendEmail(
+          {
+            sender_name: formData.name,
+            sender_email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+          },
+          serviceID,
+          confirmationTemplateID,
+          publicKey
+        );
+      }
 
       setStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
@@ -223,7 +232,12 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          {/* Without the form, the contact details take the middle of the section. */}
+          <div
+            className={
+              FORMS_CAN_SEND ? "grid md:grid-cols-2 gap-12" : "max-w-xl mx-auto"
+            }
+          >
             <div className="space-y-8">
               <div className="glass-effect p-6 rounded-2xl">
                 <h3 className="text-2xl font-bold gradient-text mb-4">
@@ -231,15 +245,37 @@ const Contact = () => {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-4">
-                    <i className="fas fa-envelope text-purple-400 text-xl"></i>
-                    <span className="text-gray-300">{basicDetails.email}</span>
+                    <FontAwesomeIcon
+                      icon={faEnvelope}
+                      fixedWidth
+                      className="text-purple-400 text-xl"
+                    />
+                    <a
+                      href={`mailto:${basicDetails.email}`}
+                      className="text-gray-300 hover:text-purple-400 transition-colors"
+                    >
+                      {basicDetails.email}
+                    </a>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <i className="fas fa-phone text-purple-400 text-xl"></i>
-                    <span className="text-gray-300">{basicDetails.phone}</span>
+                    <FontAwesomeIcon
+                      icon={faPhone}
+                      fixedWidth
+                      className="text-purple-400 text-xl"
+                    />
+                    <a
+                      href={`tel:${basicDetails.phone.replaceAll(" ", "")}`}
+                      className="text-gray-300 hover:text-purple-400 transition-colors"
+                    >
+                      {basicDetails.phone}
+                    </a>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <i className="fas fa-map-marker-alt text-purple-400 text-xl"></i>
+                    <FontAwesomeIcon
+                      icon={faLocationDot}
+                      fixedWidth
+                      className="text-purple-400 text-xl"
+                    />
                     <span className="text-gray-300">
                       {basicDetails.location}
                     </span>
@@ -278,68 +314,70 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="glass-effect p-8 rounded-2xl relative">
-              <form className="space-y-6" onSubmit={handleSubmit}>
-                <div>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
-                    required
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email"
-                    className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
-                    required
-                  />
-                </div>
-                <div>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Subject"
-                    className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
-                    required
-                  />
-                </div>
-                <div>
-                  <textarea
-                    rows={5}
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Your Message"
-                    className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors resize-none"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="magnetic-btn w-full gradient-bg py-3 rounded-lg text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                >
-                  {isLoading ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <span>Send Message</span>
-                  )}
-                </button>
-              </form>
-            </div>
+            {FORMS_CAN_SEND ? (
+              <div className="glass-effect p-8 rounded-2xl relative">
+                <form className="space-y-6" onSubmit={handleSubmit}>
+                  <div>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your Name"
+                      className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Your Email"
+                      className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="Subject"
+                      className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <textarea
+                      rows={5}
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Your Message"
+                      className="w-full bg-[#ffffff11] border border-[#ffffff33] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors resize-none"
+                      required
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="magnetic-btn w-full gradient-bg py-3 rounded-lg text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                  >
+                    {isLoading ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <span>Send Message</span>
+                    )}
+                  </button>
+                </form>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
