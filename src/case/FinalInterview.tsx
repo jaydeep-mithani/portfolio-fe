@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { EMAILJS, FORMS_CAN_SEND } from "@/lib/email/settings";
 import { ACHIEVEMENTS, CASE_CLOSED, JUMPED_TO_CONCLUSIONS, OPEN_LINE } from "./achievements";
 import { RESUME_FILENAME, RESUME_HREF } from "./links";
 import { EXHIBITS, useCase, type ExhibitId } from "./progress";
@@ -124,7 +125,8 @@ export default function FinalInterview({ contact }: { contact: CaseContact }) {
 
         <div className="final-contact">
           <ContactSheet contact={contact} onReachOut={reachOut} />
-          <RequestForm email={contact.email} onSent={reachOut} />
+          {/* Only when the site was built with its email settings: see src/lib/email/settings.ts. */}
+          {FORMS_CAN_SEND ? <RequestForm email={contact.email} onSent={reachOut} /> : null}
         </div>
 
         <Commendations />
@@ -249,15 +251,7 @@ function RequestForm({ email, onSent }: { email: string; onSent: () => void }) {
       return;
     }
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const copyTemplateId = process.env.NEXT_PUBLIC_EMAILJS_CONFIRMATION_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-    if (!serviceId || !templateId || !publicKey) {
-      setState("failed");
-      return;
-    }
-
+    const { serviceId, templateId, copyTemplateId, publicKey } = EMAILJS;
     const company = field("company");
     const params = {
       sender_name: field("name"),
