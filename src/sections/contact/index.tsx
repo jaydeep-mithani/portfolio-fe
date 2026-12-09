@@ -294,7 +294,7 @@ const Contact = () => {
                   />
                 </a>
                 <a
-                  href="https://linkedin.com/in/jaydeep-mithani"
+                  href="https://www.linkedin.com/in/jaydeepmithani"
                   className="p-3 rounded-full glass-effect border border-white/20 flex items-center justify-center text-gray-400 hover:text-purple-400 hover:!border-purple-400/50 transition-all duration-300 hover:scale-110"
                 >
                   <FontAwesomeIcon

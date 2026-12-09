@@ -586,8 +586,8 @@ export const profileLinks = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "jaydeep-mithani",
-    url: "https://linkedin.com/in/jaydeep-mithani",
+    handle: "jaydeepmithani",
+    url: "https://www.linkedin.com/in/jaydeepmithani",
   },
   {
     id: "portfolio",
