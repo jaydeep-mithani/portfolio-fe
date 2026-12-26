@@ -431,7 +431,7 @@ export const projectsData = [
 export const experienceInfo = [
   {
     id: "techbulls",
-    role: "Software Engineer",
+    role: "Software Developer",
     company: "Techbulls Softech",
     location: "Pune, India",
     context:
