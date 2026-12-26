@@ -1,5 +1,8 @@
-import { ProjectCard } from "@/components";
+import { FeaturedProject, ProjectCard } from "@/components";
 import { projectsData } from "@/constants/data";
+
+const featured = projectsData.find((project) => project.featured);
+const others = projectsData.filter((project) => project !== featured);
 
 const Projects = () => {
   return (
@@ -15,8 +18,19 @@ const Projects = () => {
           </p>
         </div>
 
+        {featured && (
+          <FeaturedProject
+            title={featured.title}
+            description={featured.description}
+            image={featured.thumbnail}
+            skills={featured.skills}
+            url={featured.url}
+            writeup={featured.writeup}
+          />
+        )}
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project, index) => (
+          {others.map((project, index) => (
             <ProjectCard
               key={project.id}
               title={project.title}

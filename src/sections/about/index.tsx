@@ -17,7 +17,7 @@ const About = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2 xl:grid-cols-[1fr_1.15fr] gap-12 items-center">
           <div className="space-y-6">
             <div className="glass-effect p-8 rounded-2xl">
               <h3 className="text-2xl font-bold mb-4 gradient-text">
@@ -53,7 +53,7 @@ const About = () => {
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
               {techStack?.map((techItem, index) => (
                 <TechCard
                   label={techItem.title}

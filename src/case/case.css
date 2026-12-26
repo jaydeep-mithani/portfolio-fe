@@ -1031,6 +1031,400 @@
   font-size: 1.15rem;
 }
 
+/* The key evidence: a handheld with the app still running on it, next to its intake form. */
+.case-root .evidence-key {
+  grid-column: 1 / -1;
+  margin-bottom: 0.75rem;
+}
+
+.case-root .seized {
+  display: grid;
+  gap: 2rem;
+  color: var(--ink);
+}
+
+/* Held upright on phones: a tall display with the controls under it. */
+.case-root .device {
+  position: relative;
+  display: grid;
+  grid-template:
+    "screen screen" auto
+    "left right" auto / 1fr 1fr;
+  align-items: center;
+  gap: 1.3rem 0.5rem;
+  padding: 1.5rem 1.2rem 1.8rem;
+  border: 3px solid #000;
+  border-radius: 1.6rem 1.6rem 4.2rem 1.6rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 25% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
+    linear-gradient(165deg, #e9dfc9, #c6b994);
+  box-shadow:
+    inset 0 -8px 0 rgba(0, 0, 0, 0.14),
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    9px 9px 0 #000,
+    0 30px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* The usual yellow outline would be lost on the pale shell. */
+.case-root .device :focus-visible {
+  outline-color: #000;
+}
+
+.case-root .device-screen {
+  position: relative;
+  grid-area: screen;
+  aspect-ratio: 10 / 13;
+  overflow: hidden;
+  border: 10px solid #191b20;
+  border-radius: 16px;
+  outline: 3px solid #000;
+  background: #05070a;
+}
+
+.case-root .device-picture {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.case-root .device-picture.is-on {
+  visibility: visible;
+  animation: case-tune 0.3s steps(5) both;
+}
+
+.case-root .device-picture img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* A flicker, like a set changing channel. */
+@keyframes case-tune {
+  0% {
+    filter: brightness(2.2) contrast(0.5) saturate(0);
+    transform: translateY(3%) scaleY(1.06);
+  }
+  60% {
+    filter: brightness(1.3) contrast(0.8) saturate(0.4);
+    transform: translateY(-1%);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Scan lines and a glare, so it reads as a lit display and not as a pasted picture. */
+.case-root .device-glass {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 22%),
+    repeating-linear-gradient(rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px);
+}
+
+/* Sideways swipes flip the screens; up and down still scrolls the page. */
+.case-root .device-tap {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.case-root .device-channel {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  max-width: calc(100% - 1rem);
+  padding: 0.32rem 0.6rem 0.28rem;
+  background: rgba(0, 0, 0, 0.84);
+  color: var(--scan);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.case-root .device-channel .device-line {
+  color: #d9e6dc;
+  font-family: var(--font-typed), "Courier New", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.case-root .device-left,
+.case-root .device-right {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.case-root .device-left {
+  grid-area: left;
+}
+
+.case-root .device-right {
+  grid-area: right;
+}
+
+.case-root .device-hint {
+  color: rgba(26, 23, 20, 0.8);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.case-root .dpad {
+  position: relative;
+  width: 6.6rem;
+  height: 6.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.case-root .dpad-cross,
+.case-root .dpad-cross::after {
+  position: absolute;
+  border-radius: 7px;
+  background: linear-gradient(#34373d, #17191d);
+  box-shadow: 0 5px 0 #000;
+}
+
+.case-root .dpad-cross {
+  inset: 0 calc(50% - 1.1rem);
+}
+
+.case-root .dpad-cross::after {
+  content: "";
+  inset: calc(50% - 1.1rem) -2.2rem;
+}
+
+.case-root .dpad:active .dpad-cross {
+  transform: translateY(2px);
+}
+
+/* Each button is half of the cross, a little taller than it looks, so a thumb can't miss. */
+.case-root .dpad button {
+  position: absolute;
+  top: calc(50% - 1.45rem);
+  width: 50%;
+  height: 2.9rem;
+}
+
+.case-root .dpad-left {
+  left: 0;
+}
+
+.case-root .dpad-right {
+  right: 0;
+}
+
+.case-root .dpad button::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.45rem);
+  width: 0.65rem;
+  height: 0.9rem;
+  background: var(--marker);
+}
+
+.case-root .dpad-left::before {
+  left: 0.55rem;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.case-root .dpad-right::before {
+  right: 0.55rem;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.case-root .device-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 5rem;
+}
+
+.case-root .round {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border: 3px solid #000;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ef4a62, var(--red) 55%, #8e0a20);
+  box-shadow: 0 5px 0 #000;
+  color: #fff;
+  font-family: var(--font-comic), Impact, sans-serif;
+  font-size: 1.35rem;
+  transform: translateY(0.7rem);
+  transition: filter 0.15s ease;
+}
+
+.case-root .round-a {
+  transform: translateY(-0.7rem);
+}
+
+.case-root .round:hover {
+  filter: brightness(1.15);
+}
+
+.case-root .round:active {
+  box-shadow: 0 2px 0 #000;
+  translate: 0 3px;
+}
+
+.case-root .device-power {
+  position: absolute;
+  top: 0.55rem;
+  right: 1.6rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  background: var(--scan);
+  box-shadow: 0 0 9px 2px rgba(57, 255, 136, 0.85);
+  animation: case-power 2.6s ease-in-out infinite;
+}
+
+@keyframes case-power {
+  50% {
+    background: #1c8f4c;
+    box-shadow: 0 0 5px 0 rgba(57, 255, 136, 0.35);
+  }
+}
+
+.case-root .device-label {
+  position: absolute;
+  top: -1rem;
+  left: 1.6rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem 0.25rem;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  font-size: 0.95rem;
+  transform: rotate(-3deg);
+}
+
+.case-root .barcode {
+  width: 3.4rem;
+  height: 1.1rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #14110e 0 2px,
+    transparent 2px 3px,
+    #14110e 3px 4px,
+    transparent 4px 7px,
+    #14110e 7px 10px,
+    transparent 10px 12px
+  );
+}
+
+.case-root .intake {
+  padding: 1.5rem 1.3rem 1.6rem;
+  border-top: 9px solid #c9b48a;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+}
+
+.case-root .intake-title {
+  margin-top: 0.4rem;
+  font-size: clamp(2.1rem, 10vw, 2.9rem);
+  line-height: 0.95;
+}
+
+.case-root .intake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+/* Full-size targets for thumbs. */
+@media (max-width: 639px) {
+  .case-root .intake-actions a,
+  .case-root .intake-actions button {
+    padding-block: 0.65rem 0.55rem;
+  }
+}
+
+.case-root .intake-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 2.4rem;
+  margin-top: 1.4rem;
+}
+
+.case-root .intake-stamp {
+  font-size: 0.95rem;
+  transform: rotate(-6deg);
+}
+
+/* Held sideways on anything wider: a wide display between the controls. */
+@media (min-width: 640px) {
+  .case-root .device {
+    grid-template: "left screen right" auto / 6.9rem minmax(0, 1fr) 6.9rem;
+    gap: 0.7rem;
+    padding: 1.3rem 0.7rem 1.7rem;
+    border-radius: 4.4rem 4.4rem 5.4rem 5.4rem;
+  }
+
+  .case-root .device-screen {
+    aspect-ratio: 16 / 10.4;
+  }
+
+  /* Trims the page's own margins, so the app fills the display. */
+  .case-root .device-picture img {
+    transform: scale(1.1);
+    transform-origin: 50% 0;
+  }
+
+  .case-root .device-label {
+    left: 4.6rem;
+  }
+
+  .case-root .device-power {
+    right: 5.2rem;
+  }
+
+  .case-root .device-buttons {
+    gap: 0.35rem;
+  }
+
+  .case-root .device-hint {
+    font-size: 0.64rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-root .seized {
+    grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.8rem;
+  }
+
+  .case-root .device {
+    transform: rotate(-0.8deg);
+  }
+
+  .case-root .intake {
+    padding: 1.3rem 1.1rem 1.2rem 1.2rem;
+    transform: rotate(0.9deg);
+  }
+
+  .case-root .intake-title {
+    font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  }
+
+  .case-root .intake .field {
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    font-size: 0.95rem;
+  }
+}
+
 /* The forensic report: a native <dialog>, so focus, Esc and the backdrop come for free. */
 .case-root .report-dialog {
   width: min(760px, calc(100vw - 2rem));
@@ -1103,6 +1497,98 @@
   object-fit: contain;
 }
 
+/* The key evidence has pictures of its screens where the other reports have one photo. */
+.case-root .shots {
+  position: relative;
+  margin: 1.2rem 0 1.4rem;
+}
+
+/* Over the header's dashed line on phones, where the title takes up the whole width, and beside the
+   title as soon as there's room. */
+.case-root .shots-stamp {
+  position: absolute;
+  top: -5.35rem;
+  right: 0;
+  font-size: 0.84rem;
+}
+
+@media (min-width: 420px) {
+  .case-root .shots-stamp {
+    top: -2.8rem;
+  }
+}
+
+.case-root .shot-main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #070b10;
+}
+
+.case-root .shot-main img,
+.case-root .shot-pick img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Room for the longest line, so the small pictures stay where they are when it changes. */
+.case-root .shot-caption {
+  min-height: 4.5em;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.case-root .shot-picks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.case-root .shot-pick {
+  position: relative;
+  aspect-ratio: 52 / 46;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #070b10;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.case-root .shot-pick:hover,
+.case-root .shot-pick[aria-current="true"] {
+  opacity: 1;
+}
+
+.case-root .shot-pick[aria-current="true"] {
+  box-shadow: 0 0 0 3px var(--marker);
+}
+
+@media (min-width: 480px) {
+  .case-root .shot-caption {
+    min-height: 3em;
+  }
+}
+
+@media (min-width: 640px) {
+  .case-root .shots-stamp {
+    top: -3.7rem;
+    font-size: 1.35rem;
+  }
+
+  .case-root .shot-pick {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 768px) {
+  .case-root .shot-caption {
+    min-height: 1.5em;
+  }
+}
+
 .case-root .traces {
   display: flex;
   flex-wrap: wrap;
@@ -1172,6 +1658,25 @@
   cursor: default !important;
   opacity: 0.35;
   text-decoration: none;
+}
+
+/* Easier to tap on phones. The space around the close button and the nav looks the same as before. */
+@media (max-width: 639px) {
+  .case-root .report-close::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+
+  .case-root .report-nav button {
+    margin-block: -0.7rem;
+    padding-block: 0.7rem;
+  }
+
+  .case-root .report-body .btn-small,
+  .case-root .report-body .btn-ghost {
+    padding-block: 0.65rem 0.55rem;
+  }
 }
 
 .case-root .report-body {
