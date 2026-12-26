@@ -10,8 +10,18 @@ export default function AchievementToast() {
 
   useEffect(() => {
     if (!current) return;
-    const timer = window.setTimeout(dismissToast, 5500);
-    return () => window.clearTimeout(timer);
+    let timer: number | undefined;
+    // Following a link opens another tab, so the clock only runs while this page can be seen.
+    const run = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(dismissToast, 5500);
+    };
+    run();
+    document.addEventListener("visibilitychange", run);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", run);
+    };
   }, [current, dismissToast]);
 
   return (

@@ -11,7 +11,7 @@ export type CaseJob = {
   end: string;
 };
 
-// One project, shown as an evidence bag in Exhibit C.
+// One project, shown as an item in Exhibit C.
 export type CaseProject = {
   id: string;
   title: string;
@@ -20,6 +20,8 @@ export type CaseProject = {
   thumbnail: string | null;
   url: string | null;
   code: string | null;
+  /** A page about how it was built, for a project whose code is private. */
+  writeup: string | null;
 };
 
 // One language the subject speaks, for Exhibit F. `level` and `proficiency` are as claimed in the data.

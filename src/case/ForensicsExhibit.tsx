@@ -15,10 +15,10 @@ type Citation = { label: string; href: string };
 
 // Sample trays, by the tech ids in src/constants/data.ts. Anything not listed lands in "Other traces".
 const TRAY_PLAN = [
-  { id: "frontend", label: "Frontend", ids: ["react", "nextjs", "typescript", "js", "tailwind", "scss", "mui", "bootstrap"] },
-  { id: "backend", label: "Backend & data", ids: ["nodejs", "express", "rails", "graphql", "postgresql", "mongodb"] },
-  { id: "cloud", label: "Cloud & DevOps", ids: ["docker", "kubernetes", "gcp", "git"] },
-  { id: "testing", label: "Testing", ids: ["reacttestinglibrary", "jest", "cypress"] },
+  { id: "frontend", label: "Frontend", ids: ["react", "nextjs", "typescript", "js", "tailwind", "scss", "mui", "bootstrap", "tanstackquery", "vite"] },
+  { id: "backend", label: "Backend & data", ids: ["nodejs", "express", "hono", "rails", "graphql", "postgresql", "drizzle", "mongodb"] },
+  { id: "cloud", label: "Cloud & DevOps", ids: ["docker", "kubernetes", "gcp", "cloudflareworkers", "git"] },
+  { id: "testing", label: "Testing", ids: ["reacttestinglibrary", "jest", "vitest", "cypress"] },
   { id: "tools", label: "Tools & design", ids: ["claude", "ps", "ai"] },
 ];
 
@@ -26,7 +26,7 @@ const TRAY_PLAN = [
 const ALIASES: Record<string, string[]> = {
   js: ["JavaScript"],
   gcp: ["Google Cloud", "GCP"],
-  git: ["GitHub", "GitLab"],
+  git: ["GitHub", "GitHub Actions", "GitLab"],
   tailwind: ["Tailwind CSS", "Tailwind"],
   mui: ["Material UI", "MUI"],
   express: ["Express.js"],

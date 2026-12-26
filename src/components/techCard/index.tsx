@@ -40,7 +40,7 @@ const TechCard: React.FC<TechCardProps> = ({
         duration: 1,
         opacity: 1,
         y: 0,
-        // Capped so tiles low in the (now 24-tile) grid don't sit invisible for seconds after scrolling into view
+        // Capped so tiles low in the grid don't sit invisible for seconds after scrolling into view
         delay: Math.min(delayIndex ?? 1, 8) * 0.1,
         ease: "power3.out",
       }
@@ -50,7 +50,7 @@ const TechCard: React.FC<TechCardProps> = ({
   return (
     <div
       ref={techRef}
-      className="tech-card glass-effect p-4 rounded-xl text-center"
+      className="tech-card glass-effect p-4 xl:px-2 rounded-xl text-center"
     >
       {icon && !custom ? (
         <FontAwesomeIcon icon={icon} className={`${iconColor} text-4xl mb-2`} />

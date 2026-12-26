@@ -18,15 +18,21 @@ import {
 } from "../../public/icons";
 import {
   ClaudeIcon,
+  CloudflareWorkersIcon,
   CypressIcon,
+  DrizzleIcon,
   ExpressIcon,
   GoogleCloudIcon,
+  HonoIcon,
   JestIcon,
   KubernetesIcon,
   MongoDBIcon,
   PostgreSQLIcon,
   ReactTestingLibraryIcon,
   RubyOnRailsIcon,
+  TanStackQueryIcon,
+  ViteIcon,
+  VitestIcon,
 } from "../../public/icons/customIcons";
 
 export const navItems = ["Home", "About", "Projects", "Experience", "Contact"];
@@ -121,6 +127,22 @@ export const techStack = [
     customIcon: undefined,
   },
   {
+    id: "tanstackquery",
+    title: "TanStack Query",
+    icon: undefined,
+    color: "text-red-500",
+    custom: true,
+    customIcon: TanStackQueryIcon,
+  },
+  {
+    id: "vite",
+    title: "Vite",
+    icon: undefined,
+    color: "text-purple-500",
+    custom: true,
+    customIcon: ViteIcon,
+  },
+  {
     id: "nodejs",
     title: "Node.js",
     icon: faNodeJs,
@@ -135,6 +157,14 @@ export const techStack = [
     color: "text-white",
     custom: true,
     customIcon: ExpressIcon,
+  },
+  {
+    id: "hono",
+    title: "Hono",
+    icon: undefined,
+    color: "text-orange-600",
+    custom: true,
+    customIcon: HonoIcon,
   },
   {
     id: "rails",
@@ -161,6 +191,14 @@ export const techStack = [
     customIcon: MongoDBIcon,
   },
   {
+    id: "drizzle",
+    title: "Drizzle ORM",
+    icon: undefined,
+    color: "text-lime-300",
+    custom: true,
+    customIcon: DrizzleIcon,
+  },
+  {
     id: "docker",
     title: "Docker",
     icon: faDocker,
@@ -185,6 +223,14 @@ export const techStack = [
     customIcon: GoogleCloudIcon,
   },
   {
+    id: "cloudflareworkers",
+    title: "Cloudflare Workers",
+    icon: undefined,
+    color: "text-orange-500",
+    custom: true,
+    customIcon: CloudflareWorkersIcon,
+  },
+  {
     id: "git",
     title: "Git",
     icon: faGitAlt,
@@ -207,6 +253,14 @@ export const techStack = [
     color: "text-pink-300",
     custom: true,
     customIcon: JestIcon,
+  },
+  {
+    id: "vitest",
+    title: "Vitest",
+    icon: undefined,
+    color: "text-green-400",
+    custom: true,
+    customIcon: VitestIcon,
   },
   {
     id: "cypress",
@@ -243,6 +297,32 @@ export const techStack = [
 ];
 
 export const projectsData = [
+  {
+    id: "missioncomplete",
+    // Leads the classic page's projects, in a wide card of its own.
+    featured: true,
+    thumbnail: "/projects/mission-complete/hq.webp",
+    title: "Mission Complete",
+    description:
+      "Most game trackers feel like admin: a list you mean to update. Mission Complete makes updating it the fun part. The games you own become missions, and playing them earns XP, ranks and achievements. Players can bring in their whole Steam library, compare records with friends side by side, and get an email when a game they're waiting for comes out. I designed it, built it and run it as a solo project.",
+    skills: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Hono",
+      "Cloudflare Workers",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Vitest",
+      "GitHub Actions",
+    ],
+    url: "https://app.missioncomplete.workers.dev",
+    // The code is private, so there's a page about how it was built instead.
+    code: null,
+    writeup: "https://github.com/jaydeep-mithani/mission-complete",
+  },
   {
     id: "hairhouse",
     thumbnail:
@@ -431,7 +511,7 @@ export const projectsData = [
 export const experienceInfo = [
   {
     id: "techbulls",
-    role: "Software Engineer",
+    role: "Software Developer",
     company: "Techbulls Softech",
     location: "Pune, India",
     context:

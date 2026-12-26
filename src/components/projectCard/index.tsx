@@ -1,6 +1,7 @@
 "use client";
 
 import Pill from "../pill";
+import { useSkillColors } from "../pill/useSkillColors";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faExternalLink,
@@ -12,7 +13,6 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { tailwindPalette } from "@/constants/palette";
 
 interface ProjectCardProps {
   image?: string;
@@ -22,13 +22,6 @@ interface ProjectCardProps {
   url?: string | null;
   code?: string | null;
   delayIndex?: number;
-}
-
-function shuffle(array: string[]) {
-  return [...array]
-    .map((value) => ({ value, sort: Math.random() }))
-    .sort((a, b) => a.sort - b.sort)
-    .map(({ value }) => value);
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -41,7 +34,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   delayIndex,
 }) => {
   const projectRef = useRef<HTMLDivElement>(null);
-  const [skillColors, setSkillColors] = useState<string[]>([]);
+  const skillColors = useSkillColors(skills);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const MAX_DESC_LENGTH = 120;
@@ -55,14 +48,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const visibleSkills = isExpanded ? skills : skills.slice(0, MAX_SKILLS);
   const hasMoreContent =
     description.length > MAX_DESC_LENGTH || skills.length > MAX_SKILLS;
-
-  useEffect(() => {
-    const shuffledColors = shuffle(tailwindPalette);
-    const colors = skills.map(
-      (_, index) => shuffledColors[index % shuffledColors.length]
-    );
-    setSkillColors(colors);
-  }, [skills]);
 
   useEffect(() => {
     gsap.fromTo(

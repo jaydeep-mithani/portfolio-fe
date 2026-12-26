@@ -4,14 +4,18 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { CHAIN_OF_CUSTODY, FIELD_WORK } from "./achievements";
 import ClosedBanner from "./ClosedBanner";
+import { KEY_EVIDENCE } from "./keyEvidence";
 import { useCase } from "./progress";
+import ReportShots from "./ReportShots";
+import SeizedDevice from "./SeizedDevice";
 import type { CaseProject } from "./types";
-import { Stamp } from "./ui";
+import { Highlight, Stamp } from "./ui";
 
 const TILT = [-1.5, 1, -0.5, 1.5, -1, 0.5];
 
 // Investigator's notes, keyed by the project ids in src/constants/data.ts.
 const NOTES: Record<string, string> = {
+  missioncomplete: "No sign-up needed at the scene. Continue as a guest and look around.",
   hairhouse: "Australian retail client. Cross-reference: employment record B-4.",
   xora: "Same startup as record B-2. That proposal editor cut creation time 35–50%.",
   feportfolio: "Wait. Is this the classic version of the site you're on right now?",
@@ -20,6 +24,7 @@ const NOTES: Record<string, string> = {
 };
 
 const recordId = (project: CaseProject) => `C:${project.id}`;
+const isKey = (project: CaseProject) => project.id === KEY_EVIDENCE.projectId;
 
 const traceSummary = (skills: string[]) =>
   skills.slice(0, 3).join(", ") + (skills.length > 3 ? ` +${skills.length - 3}` : "");
@@ -34,6 +39,8 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
   const [active, setActive] = useState<number | null>(null);
   // The item being opened for the first time, so its INSPECTED stamp slams down.
   const [fresh, setFresh] = useState<string | null>(null);
+  // Which picture of the key evidence its report opens at.
+  const [shot, setShot] = useState(0);
   const [followedTrail, setFollowedTrail] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
   const previous = useRef<number | null>(null);
@@ -78,9 +85,10 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
     }
   }, [hydrated, active, done, total, followedTrail, unlock, verifyExhibit]);
 
-  const inspect = (index: number) => {
+  const inspect = (index: number, picture = 0) => {
     const id = recordId(projects[index]);
     setFresh(records.includes(id) ? null : id);
+    setShot(picture);
     verifyRecord(id);
     setActive(index);
   };
@@ -109,8 +117,8 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
             Physical evidence
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed opacity-90">
-            {total} items recovered from the subject&apos;s work. Open each evidence bag and inspect what&apos;s
-            inside.
+            {total} items recovered from the subject&apos;s work. The first was still running when it was found.
+            Inspect it, then open each evidence bag.
           </p>
           <p className="f-stamp mt-3 text-sm tracking-[0.2em] text-[color:var(--marker)]" aria-live="polite">
             {done} of {total} items inspected
@@ -122,6 +130,19 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
       <ul className="evidence-grid mt-12">
         {projects.map((project, index) => {
           const inspected = records.includes(recordId(project));
+          if (isKey(project)) {
+            return (
+              <li key={project.id} id={`evidence-${project.id}`} className="evidence-key">
+                <SeizedDevice
+                  project={project}
+                  number={`C-${index + 1}`}
+                  inspected={inspected}
+                  onInspect={(picture) => inspect(index, picture)}
+                  onVisit={() => setFollowedTrail(true)}
+                />
+              </li>
+            );
+          }
           return (
             <li key={project.id} id={`evidence-${project.id}`}>
               <button
@@ -174,7 +195,9 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
         {current && active !== null ? (
           <article ref={report} className="report paper">
             <header className="report-head">
-              <p className="f-stamp text-xs tracking-[0.25em]">Forensic report · Evidence C-{active + 1}</p>
+              <p className="f-stamp text-xs tracking-[0.25em]">
+                Forensic report · <span className="whitespace-nowrap">Evidence C-{active + 1}</span>
+              </p>
               <p className="text-xs opacity-70">
                 Item {active + 1} of {total}
               </p>
@@ -189,22 +212,44 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
                 {current.title}
               </h3>
 
-              <div className="report-photo">
-                {current.thumbnail ? (
-                  <Image
-                    src={current.thumbnail}
-                    alt={`${current.title}, evidence photo`}
-                    fill
-                    sizes="(min-width: 768px) 700px, 90vw"
+              {isKey(current) ? (
+                <ReportShots shots={KEY_EVIDENCE.screens} start={shot} fresh={fresh === recordId(current)} />
+              ) : (
+                <div className="report-photo">
+                  {current.thumbnail ? (
+                    <Image
+                      src={current.thumbnail}
+                      alt={`${current.title}, evidence photo`}
+                      fill
+                      sizes="(min-width: 768px) 700px, 90vw"
+                    />
+                  ) : (
+                    <span className="bag-empty f-stamp">No photo on file</span>
+                  )}
+                  <Stamp
+                    label="Inspected"
+                    tone="green"
+                    animate={fresh === recordId(current)}
+                    className="report-stamp"
                   />
-                ) : (
-                  <span className="bag-empty f-stamp">No photo on file</span>
-                )}
-                <Stamp label="Inspected" tone="green" animate={fresh === recordId(current)} className="report-stamp" />
-              </div>
+                </div>
+              )}
 
               <h4 className="f-stamp text-sm tracking-[0.2em]">Findings</h4>
               <p className="mt-2 leading-relaxed">{current.description}</p>
+
+              {isKey(current) ? (
+                <>
+                  <h4 className="f-stamp mt-6 text-sm tracking-[0.2em]">On the record</h4>
+                  <ul className="findings mt-2">
+                    {KEY_EVIDENCE.onRecord.map((fact) => (
+                      <li key={fact}>
+                        <Highlight text={fact} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
 
               <h4 className="f-stamp mt-6 text-sm tracking-[0.2em]">Traces found</h4>
               <ul className="traces">
@@ -238,7 +283,18 @@ export default function EvidenceExhibit({ projects }: { projects: CaseProject[] 
                     Inspect the source ↗
                   </a>
                 ) : null}
-                {!current.url && !current.code ? (
+                {current.writeup ? (
+                  <a
+                    href={current.writeup}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost"
+                    onClick={() => setFollowedTrail(true)}
+                  >
+                    Read how it was built ↗
+                  </a>
+                ) : null}
+                {!current.url && !current.code && !current.writeup ? (
                   <p className="text-sm opacity-80">No public trail for this item.</p>
                 ) : null}
               </div>
